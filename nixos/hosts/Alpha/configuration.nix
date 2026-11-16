@@ -27,6 +27,7 @@
         self.nixosModules.pipewire
         self.nixosModules.powersave
         self.nixosModules.gaming
+        self.nixosModules.quadra
         self.nixosModules.hostAlpha-hardware
       ];
 

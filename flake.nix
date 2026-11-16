@@ -29,6 +29,15 @@
     # Desktop
     nix-gaming.url = "github:fufexan/nix-gaming";
 
+    # Games
+    # Quadra (Rust rewrite): Roblox launcher that drives Rosemary. Only a
+    # package upstream, no NixOS module, so it is wired up by hand in
+    # nixos/features/quadra.nix.
+    quadra = {
+      url = "github:QuadraHQ/quadra";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Fonts
     apple-fonts = {
       url = "github:Lyndeno/apple-fonts.nix";

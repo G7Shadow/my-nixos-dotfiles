@@ -25,6 +25,7 @@
         self.nixosModules.desktop
         self.nixosModules.pipewire
         self.nixosModules.gaming
+        self.nixosModules.quadra
         self.nixosModules.quickshell
         self.nixosModules.powersave
         self.nixosModules.podman
