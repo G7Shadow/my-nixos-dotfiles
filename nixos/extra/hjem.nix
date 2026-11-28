@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.extra_hjem =
+  flake.modules.nixos.extra_hjem =
     { config, ... }:
     let
       user = config.preferences.user.name;

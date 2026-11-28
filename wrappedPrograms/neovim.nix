@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.neovim =
+  flake.modules.nixos.neovim =
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;

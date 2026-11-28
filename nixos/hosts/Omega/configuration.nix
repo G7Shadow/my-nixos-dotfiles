@@ -6,11 +6,11 @@
 {
   flake.nixosConfigurations.Omega = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.hostOmega
+      self.modules.nixos.hostOmega
     ];
   };
 
-  flake.nixosModules.hostOmega =
+  flake.modules.nixos.hostOmega =
     {
       config,
       pkgs,
@@ -19,18 +19,18 @@
     }:
     {
       imports = [
-        self.nixosModules.base
+        self.modules.nixos.base
 
-        self.nixosModules.general
-        self.nixosModules.desktop
-        self.nixosModules.pipewire
-        self.nixosModules.gaming
-        self.nixosModules.quadra
-        self.nixosModules.quickshell
-        self.nixosModules.powersave
-        self.nixosModules.podman
-        self.nixosModules.hostOmega-hardware
-        self.nixosModules.impermanence
+        self.modules.nixos.general
+        self.modules.nixos.desktop
+        self.modules.nixos.pipewire
+        self.modules.nixos.gaming
+        self.modules.nixos.quadra
+        self.modules.nixos.quickshell
+        self.modules.nixos.powersave
+        self.modules.nixos.podman
+        self.modules.nixos.hostOmega-hardware
+        self.modules.nixos.impermanence
 
         inputs.disko.nixosModules.disko
         self.diskoConfigurations.diskoOmega

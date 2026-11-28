@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.theming = moduleWithSystem (
+  flake.modules.nixos.theming = moduleWithSystem (
     { inputs', ... }:
     { pkgs, config, ... }:
     let

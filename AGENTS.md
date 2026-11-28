@@ -20,12 +20,13 @@ Omega is the current daily driver. Installation details live in `PLAN.md`.
 
 ## Critical rules
 
-- `flake.nix` auto-imports every `.nix` file as a flake-parts module, except `flake.nix` and files prefixed with `_`. Every file must define `flake.*` (for example `flake.nixosModules.foo`). Never drop a plain NixOS module or raw `hardware-configuration.nix` into the tree.
-- Add a host by defining both `flake.nixosConfigurations.<Host>` and `flake.nixosModules.host<Host>` in `nixos/hosts/<Host>/configuration.nix`.
+- `flake.nix` auto-imports every `.nix` file as a flake-parts module, except `flake.nix` and files prefixed with `_`. Every file must define `flake.*` (for example `flake.modules.nixos.foo`). Never drop a plain NixOS module or raw `hardware-configuration.nix` into the tree.
+- `flake-parts.modules` is enabled (`flakeModules.modules`), so NixOS modules live under `flake.modules.nixos.<name>` (typed, `_class = "nixos"`), not raw `flake.nixosModules`.
+- Add a host by defining both `flake.nixosConfigurations.<Host>` and `flake.modules.nixos.host<Host>` in `nixos/hosts/<Host>/configuration.nix`.
 - Use `config.preferences.user.name` instead of hardcoding `jeremyl`.
 - User packages and home files belong under `hjem.users."${config.preferences.user.name}"`.
 - Access flake packages from NixOS modules via `moduleWithSystem` and `self'.packages.*`; see `nixos/features/quickshell.nix`.
-- `wrappedPrograms/` contains `perSystem` wrappers and matching `flake.nixosModules.*`; `desktop_programs.nix` is the meta-module.
+- `wrappedPrograms/` contains `perSystem` wrappers and matching `flake.modules.nixos.*`; `desktop_programs.nix` is the meta-module.
 - Most `nixos/features/*` changes affect both hosts. Put host-specific behavior in `nixos/hosts/<Host>/configuration.nix`.
 - Edit `nixos/features/config/*`, not `~/.config/*`: `wrappedPrograms/dotfiles.nix` symlinks config dirs into `~/.config`. Runtime-written files such as Quickshell `config.json` and Vesktop `quickCss.css` will appear dirty.
 - Omega-only: impermanence/disko. Do not add `persistance` or disko imports to Alpha.

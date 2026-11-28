@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.gaming = moduleWithSystem (
+  flake.modules.nixos.gaming = moduleWithSystem (
     { ... }:
     { pkgs, config, ... }:
     let

@@ -5,11 +5,11 @@
   ...
 }:
 {
-  flake.nixosModules.general = moduleWithSystem (
+  flake.modules.nixos.general = moduleWithSystem (
     { self', ... }:
     { pkgs, config, ... }: {
       imports = [
-        self.nixosModules.extra_hjem
+        self.modules.nixos.extra_hjem
         inputs.nix-index-database.nixosModules.nix-index
       ];
 

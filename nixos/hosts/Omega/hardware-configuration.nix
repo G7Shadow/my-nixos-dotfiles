@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  flake.nixosModules.hostOmega-hardware =
+  flake.modules.nixos.hostOmega-hardware =
     { modulesPath, ... }:
     {
       imports = [

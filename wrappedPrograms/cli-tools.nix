@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.cli-tools =
+  flake.modules.nixos.cli-tools =
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;

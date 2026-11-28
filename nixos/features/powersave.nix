@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.powersave = moduleWithSystem (
+  flake.modules.nixos.powersave = moduleWithSystem (
     { ... }:
     { ... }: {
 

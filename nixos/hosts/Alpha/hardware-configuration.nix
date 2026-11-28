@@ -1,6 +1,6 @@
 { config, lib, ... }:
 {
-  flake.nixosModules.hostAlpha-hardware =
+  flake.modules.nixos.hostAlpha-hardware =
     { modulesPath, ... }:
     {
       imports = [

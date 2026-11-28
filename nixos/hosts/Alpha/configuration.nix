@@ -6,11 +6,11 @@
 {
   flake.nixosConfigurations.Alpha = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.hostAlpha
+      self.modules.nixos.hostAlpha
     ];
   };
 
-  flake.nixosModules.hostAlpha =
+  flake.modules.nixos.hostAlpha =
     {
       config,
       pkgs,
@@ -19,16 +19,16 @@
     }:
     {
       imports = [
-        self.nixosModules.base
+        self.modules.nixos.base
 
-        self.nixosModules.general
-        self.nixosModules.desktop
-        self.nixosModules.quickshell
-        self.nixosModules.pipewire
-        self.nixosModules.powersave
-        self.nixosModules.gaming
-        self.nixosModules.quadra
-        self.nixosModules.hostAlpha-hardware
+        self.modules.nixos.general
+        self.modules.nixos.desktop
+        self.modules.nixos.quickshell
+        self.modules.nixos.pipewire
+        self.modules.nixos.powersave
+        self.modules.nixos.gaming
+        self.modules.nixos.quadra
+        self.modules.nixos.hostAlpha-hardware
       ];
 
       boot = {

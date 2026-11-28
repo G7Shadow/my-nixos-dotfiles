@@ -1,6 +1,6 @@
 { moduleWithSystem, ... }:
 {
-  flake.nixosModules.dev = moduleWithSystem (
+  flake.modules.nixos.dev = moduleWithSystem (
     { self', ... }:
     { pkgs, config, ... }:
     let

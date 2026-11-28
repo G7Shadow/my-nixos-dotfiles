@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.extra_impermanence =
+  flake.modules.nixos.extra_impermanence =
     {
       lib,
       config,

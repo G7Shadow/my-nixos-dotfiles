@@ -1,10 +1,10 @@
 { self, ... }: {
-  flake.nixosModules.desktop-packages = { ... }: {
+  flake.modules.nixos.desktop-packages = { ... }: {
     imports = [
-      self.nixosModules.dev
-      self.nixosModules.cli-tools
-      self.nixosModules.desktop-apps
-      self.nixosModules.desktop-utils
+      self.modules.nixos.dev
+      self.modules.nixos.cli-tools
+      self.modules.nixos.desktop-apps
+      self.modules.nixos.desktop-utils
     ];
   };
 }

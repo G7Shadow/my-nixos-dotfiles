@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.pipewire = moduleWithSystem (
+  flake.modules.nixos.pipewire = moduleWithSystem (
     { ... }:
     { ... }: {
       security.rtkit.enable = true;

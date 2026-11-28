@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.virtualization = moduleWithSystem (
+  flake.modules.nixos.virtualization = moduleWithSystem (
     { ... }:
     { pkgs, config, ... }:
     let

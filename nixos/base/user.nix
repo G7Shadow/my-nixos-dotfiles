@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.base = { lib, ... }: {
+  flake.modules.nixos.base = { lib, ... }: {
     options.preferences = {
       user.name = lib.mkOption {
         type = lib.types.str;

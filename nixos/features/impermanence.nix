@@ -1,9 +1,9 @@
 { moduleWithSystem, self, ... }: {
-  flake.nixosModules.impermanence = moduleWithSystem (
+  flake.modules.nixos.impermanence = moduleWithSystem (
     { ... }:
     { config, ... }: {
       imports = [
-        self.nixosModules.extra_impermanence
+        self.modules.nixos.extra_impermanence
       ];
 
       persistance.enable = true;

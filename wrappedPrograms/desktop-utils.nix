@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.desktop-utils =
+  flake.modules.nixos.desktop-utils =
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;

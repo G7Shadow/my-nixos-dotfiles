@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.fingerprint = moduleWithSystem (
+  flake.modules.nixos.fingerprint = moduleWithSystem (
     { ... }:
     { ... }: {
       services.fprintd.enable = true;

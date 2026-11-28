@@ -1,6 +1,6 @@
 { moduleWithSystem, ... }:
 {
-  flake.nixosModules.desktop-apps = moduleWithSystem (
+  flake.modules.nixos.desktop-apps = moduleWithSystem (
     { inputs', ... }:
     { pkgs, config, ... }:
     let

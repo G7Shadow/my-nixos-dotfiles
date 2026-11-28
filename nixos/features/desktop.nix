@@ -1,16 +1,16 @@
 { moduleWithSystem, self, ... }: {
-  flake.nixosModules.desktop = moduleWithSystem (
+  flake.modules.nixos.desktop = moduleWithSystem (
     { ... }:
     { ... }: {
       imports = [
-        self.nixosModules.hyprland
-        self.nixosModules.kitty
-        self.nixosModules.theming
-        self.nixosModules.virtualization
-        self.nixosModules.desktop-packages
-        self.nixosModules.dotfiles
-        self.nixosModules.neovim
-        self.nixosModules.fingerprint
+        self.modules.nixos.hyprland
+        self.modules.nixos.kitty
+        self.modules.nixos.theming
+        self.modules.nixos.virtualization
+        self.modules.nixos.desktop-packages
+        self.modules.nixos.dotfiles
+        self.modules.nixos.neovim
+        self.modules.nixos.fingerprint
       ];
     }
   );

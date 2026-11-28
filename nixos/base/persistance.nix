@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.base = { lib, ... }: {
+  flake.modules.nixos.base = { lib, ... }: {
     options.persistance = {
       enable = lib.mkEnableOption "enable persistance";
 

@@ -10,7 +10,7 @@
       };
     };
 
-  flake.nixosModules.podman = moduleWithSystem (
+  flake.modules.nixos.podman = moduleWithSystem (
     { self', ... }:
     { pkgs, config, ... }:
     let

@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.dotfiles =
+  flake.modules.nixos.dotfiles =
     { config, ... }:
     let
       user = config.preferences.user.name;

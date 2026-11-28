@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.kitty = moduleWithSystem (
+  flake.modules.nixos.kitty = moduleWithSystem (
     { ... }:
     { pkgs, config, ... }:
     let

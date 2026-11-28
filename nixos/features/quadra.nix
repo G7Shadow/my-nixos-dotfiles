@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.quadra = moduleWithSystem (
+  flake.modules.nixos.quadra = moduleWithSystem (
     { inputs', ... }:
     { config, ... }:
     let

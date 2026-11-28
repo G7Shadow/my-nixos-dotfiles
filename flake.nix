@@ -64,5 +64,7 @@
 
       mkFlake = inputs.flake-parts.lib.mkFlake { inherit inputs; };
     in
-    mkFlake { imports = importTree ./.; };
+    mkFlake {
+      imports = [ inputs.flake-parts.flakeModules.modules ] ++ importTree ./.;
+    };
 }

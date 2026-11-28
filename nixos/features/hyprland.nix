@@ -1,5 +1,5 @@
 { moduleWithSystem, ... }: {
-  flake.nixosModules.hyprland = moduleWithSystem (
+  flake.modules.nixos.hyprland = moduleWithSystem (
     { self', ... }:
     { ... }:
     {
