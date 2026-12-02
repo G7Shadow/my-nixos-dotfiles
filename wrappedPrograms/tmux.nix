@@ -1,6 +1,8 @@
-{ moduleWithSystem, ... }: {
+{ ... }:
+{
   # Prebuilt nix-wrapper-modules module. Replaces the TPM-based dotfile with a
-  # generated tmux.conf and nixpkgs plugins.
+  # generated tmux.conf and nixpkgs plugins. Installed via environment.nix's
+  # runtimeInputs, so `tmux` resolves inside the wrapped shell.
   flake.wrappers.tmux =
     { config, pkgs, wlib, ... }:
     {
@@ -35,12 +37,4 @@
         source-file ~/.config/tmux/generated.conf
       '';
     };
-
-  flake.modules.nixos.tmux = moduleWithSystem (
-    { self', ... }:
-    { config, ... }:
-    {
-      hjem.users."${config.preferences.user.name}".packages = [ self'.packages.tmux ];
-    }
-  );
 }

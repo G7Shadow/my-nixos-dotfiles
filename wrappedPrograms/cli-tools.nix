@@ -1,10 +1,16 @@
-{ moduleWithSystem, ... }:
+{ ... }:
 {
   # Wrapped CLI tools: prebuilt nix-wrapper-modules modules generate their
-  # config/env and expose them as packages.
+  # config/env and expose them as packages. They enter PATH through the
+  # `environment` shell wrapper's runtimeInputs.
   flake.wrappers = {
     kitty = { wlib, ... }: {
       imports = [ wlib.wrapperModules.kitty ];
+      # The wrapper passes --config to its generated file, which otherwise
+      # bypasses ~/.config/kitty/kitty.conf (wallust colors, shaders, fonts).
+      extraConfig = ''
+        include ~/.config/kitty/kitty.conf
+      '';
     };
     htop = { wlib, ... }: {
       imports = [ wlib.wrapperModules.htop ];
@@ -19,27 +25,4 @@
       imports = [ wlib.wrapperModules.eza ];
     };
   };
-
-  flake.modules.nixos.cli-tools = moduleWithSystem (
-    { self', ... }:
-    { pkgs, config, ... }:
-    let
-      user = config.preferences.user.name;
-    in
-    {
-      hjem.users."${user}".packages = with pkgs; [
-        self'.packages.htop
-        lsof
-        tree
-        wget
-        zoxide
-        self'.packages.ripgrep
-        fzf
-        self'.packages.bat
-        self'.packages.eza
-        fd
-        lazygit
-      ];
-    }
-  );
 }

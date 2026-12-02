@@ -1,4 +1,4 @@
-{ moduleWithSystem, ... }:
+{ ... }:
 {
   # Prebuilt nix-wrapper-modules module; config is generated and exported via
   # OPENCODE_CONFIG/OPENCODE_TUI_CONFIG.
@@ -6,35 +6,17 @@
     imports = [ wlib.wrapperModules.opencode ];
   };
 
-  flake.modules.nixos.dev = moduleWithSystem (
-    { self', ... }:
+  # Language servers stay installed in the user profile (not the shell
+  # wrapper): VSCodium is a graphical app and resolves them from PATH without
+  # going through the wrapped zsh. The toolchain itself lives in
+  # environment.nix's runtimeInputs.
+  flake.modules.nixos.dev =
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;
-      wrappedGit = self'.packages.git;
-      wrappedOpencode = self'.packages.opencode;
     in
     {
       hjem.users."${user}".packages = with pkgs; [
-        alejandra
-        cmake
-        gcc
-        (python3.withPackages (
-          ps: with ps; [
-            pygobject3
-            gst-python
-          ]
-        ))
-        wrappedOpencode
-        gnumake
-        yo
-        nodejs
-        vsce
-        unzip
-        wrappedGit
-        curl
-        jq
-
         vscode-langservers-extracted
         lua-language-server
         typescript-language-server
@@ -48,6 +30,5 @@
         sass
         dart-sass
       ];
-    }
-  );
+    };
 }
