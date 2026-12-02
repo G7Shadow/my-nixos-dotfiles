@@ -1,10 +1,12 @@
-{ ... }: {
-  flake.modules.nixos.kitty =
-    { pkgs, config, ... }:
+{ moduleWithSystem, ... }: {
+  flake.modules.nixos.kitty = moduleWithSystem (
+    { self', ... }:
+    { config, ... }:
     let
       user = config.preferences.user.name;
     in
     {
-      hjem.users."${user}".packages = with pkgs; [ kitty ];
-    };
+      hjem.users."${user}".packages = [ self'.packages.kitty ];
+    }
+  );
 }

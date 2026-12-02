@@ -1,11 +1,9 @@
-{ inputs, ... }: {
-  perSystem = { pkgs, ... }: {
-    packages.nh = inputs.wrappers.lib.wrapPackage {
-      inherit pkgs;
-      package = pkgs.nh;
-      env = {
-        NH_FLAKE = "$HOME/my-nixos-dotfiles";
-      };
+{ ... }: {
+  # Prebuilt nix-wrapper-modules module, replacing the plain env wrapper.
+  flake.wrappers.nh =
+    { wlib, ... }:
+    {
+      imports = [ wlib.wrapperModules.nh ];
+      flake = "$HOME/my-nixos-dotfiles";
     };
-  };
 }

@@ -1,14 +1,13 @@
-{ inputs, ... }: {
-  perSystem = { pkgs, ... }: {
-    packages.git = inputs.wrappers.lib.wrapPackage {
-      inherit pkgs;
-      package = pkgs.git;
-      env = rec {
-        GIT_AUTHOR_NAME = "G7Shadow";
-        GIT_AUTHOR_EMAIL = "l.jeremy.822001@gmail.com";
-        GIT_COMMITTER_NAME = GIT_AUTHOR_NAME;
-        GIT_COMMITTER_EMAIL = GIT_AUTHOR_EMAIL;
+{ ... }: {
+  # Prebuilt nix-wrapper-modules module: generates the git config and exports
+  # GIT_CONFIG_GLOBAL instead of hand-wrapping the binary.
+  flake.wrappers.git =
+    { wlib, ... }:
+    {
+      imports = [ wlib.wrapperModules.git ];
+      settings.user = {
+        name = "G7Shadow";
+        email = "l.jeremy.822001@gmail.com";
       };
     };
-  };
 }

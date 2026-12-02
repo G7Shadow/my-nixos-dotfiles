@@ -1,21 +1,39 @@
-{ inputs, ... }: {
-  perSystem =
-    { pkgs, self', ... }:
-    let
-      zshrc = pkgs.writeText "zshrc" ''
+{ ... }: {
+  # Prebuilt nix-wrapper-modules module. Generates the zdotdir/zshrc at build
+  # time instead of writing a .zshrc to the store by hand.
+  flake.wrappers.zsh =
+    { pkgs, wlib, ... }:
+    {
+      imports = [ wlib.wrapperModules.zsh ];
+
+      # hjem is used here, not home-manager, so there is no session-vars file.
+      hmSessionVariables = null;
+
+      zshAliases = {
+        v = "nvim";
+        t = "tmux";
+        ta = "tmux attach || tmux new";
+        gs = "git status";
+        ga = "git add";
+        gc = "git commit";
+        gp = "git push";
+        gl = "git log --oneline";
+        gd = "git diff";
+        ls = "eza --icons";
+        ll = "eza -l --icons";
+        la = "eza -la --icons";
+        lt = "eza --tree --icons";
+        cat = "bat";
+        cd = "z";
+      };
+
+      zshrc.content = ''
         export EDITOR=nvim
         export HISTFILE="$HOME/.zsh_history"
         export HISTSIZE=10000
         export SAVEHIST=10000
         setopt SHARE_HISTORY APPEND_HISTORY INC_APPEND_HISTORY
         autoload -Uz compinit && compinit -C
-
-        alias v="nvim" t="tmux" ta="tmux attach || tmux new"
-        alias gs="git status" ga="git add" gc="git commit"
-        alias gp="git push" gl="git log --oneline" gd="git diff"
-        alias ls="eza --icons" ll="eza -l --icons"
-        alias la="eza -la --icons" lt="eza --tree --icons"
-        alias cat="bat" cd="z"
 
         eval "$(${pkgs.zoxide}/bin/zoxide init zsh)"
         eval "$(${pkgs.starship}/bin/starship init zsh)"
@@ -29,19 +47,5 @@
           ${pkgs.nitch}/bin/nitch
         fi
       '';
-
-      zdotdir = pkgs.runCommand "zdotdir" { } ''
-        mkdir -p $out
-        cp ${zshrc} $out/.zshrc
-      '';
-    in
-    {
-      packages.zsh = inputs.wrappers.lib.wrapPackage {
-        inherit pkgs;
-        package = pkgs.zsh;
-        env = {
-          ZDOTDIR = "${zdotdir}";
-        };
-      };
     };
 }

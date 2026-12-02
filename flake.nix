@@ -24,6 +24,10 @@
 
     # Wrappers
     wrappers.url = "github:Lassulus/wrappers";
+    wrapper-modules = {
+      url = "github:nix-community/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Desktop
     nix-gaming.url = "github:fufexan/nix-gaming";

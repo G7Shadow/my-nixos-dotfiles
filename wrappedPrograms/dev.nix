@@ -1,11 +1,18 @@
 { moduleWithSystem, ... }:
 {
+  # Prebuilt nix-wrapper-modules module; config is generated and exported via
+  # OPENCODE_CONFIG/OPENCODE_TUI_CONFIG.
+  flake.wrappers.opencode = { wlib, ... }: {
+    imports = [ wlib.wrapperModules.opencode ];
+  };
+
   flake.modules.nixos.dev = moduleWithSystem (
     { self', ... }:
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;
       wrappedGit = self'.packages.git;
+      wrappedOpencode = self'.packages.opencode;
     in
     {
       hjem.users."${user}".packages = with pkgs; [
@@ -18,7 +25,7 @@
             gst-python
           ]
         ))
-        opencode
+        wrappedOpencode
         gnumake
         yo
         nodejs
