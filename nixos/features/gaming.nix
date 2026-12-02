@@ -1,4 +1,4 @@
-{ ... }: {
+{ inputs, ... }: {
   flake.modules.nixos.gaming =
     { pkgs, config, ... }:
     let
@@ -40,10 +40,17 @@
       );
     in
     {
+      imports = [
+        inputs.nix-gaming.nixosModules.platformOptimizations
+      ];
+
       programs = {
         gamemode.enable = true;
         steam = {
           enable = true;
+          # SteamOS sysctls from nix-gaming (vm.max_map_count, tcp_fin_timeout,
+          # split_lock_mitigate) so Proton games launch/perform properly.
+          platformOptimizations.enable = true;
           remotePlay.openFirewall = true;
           dedicatedServer.openFirewall = false;
           extraCompatPackages = [ pkgs.proton-ge-bin ];
