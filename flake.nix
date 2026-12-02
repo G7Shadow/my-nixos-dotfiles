@@ -24,7 +24,6 @@
 
     # Wrappers
     wrappers.url = "github:Lassulus/wrappers";
-    wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
     # Desktop
     nix-gaming.url = "github:fufexan/nix-gaming";
@@ -61,6 +60,6 @@
       mkFlake = inputs.flake-parts.lib.mkFlake { inherit inputs; };
     in
     mkFlake {
-      imports = [ inputs.flake-parts.flakeModules.modules ] ++ importTree ./.;
+      imports = importTree ./.;
     };
 }

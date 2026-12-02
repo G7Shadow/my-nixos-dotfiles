@@ -1,6 +1,5 @@
-{ moduleWithSystem, ... }: {
-  flake.modules.nixos.gaming = moduleWithSystem (
-    { ... }:
+{ ... }: {
+  flake.modules.nixos.gaming =
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;
@@ -97,6 +96,5 @@
           "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
         ];
       };
-    }
-  );
+    };
 }

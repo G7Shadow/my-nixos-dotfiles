@@ -10,10 +10,7 @@
         quickshell = "quickshell";
         nvim = "nvim";
         kitty = "kitty";
-        rofi = "rofi";
-        swaync = "swaync";
         matugen = "matugen";
-        waybar = "waybar";
         tmux = "tmux";
         uwsm = "uwsm";
         wallust = "wallust";

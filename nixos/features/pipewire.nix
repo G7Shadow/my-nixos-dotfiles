@@ -1,15 +1,12 @@
-{ moduleWithSystem, ... }: {
-  flake.modules.nixos.pipewire = moduleWithSystem (
-    { ... }:
-    { ... }: {
-      security.rtkit.enable = true;
+{ ... }: {
+  flake.modules.nixos.pipewire = {
+    security.rtkit.enable = true;
 
-      services.pipewire = {
-        enable = true;
-        alsa.enable = true;
-        alsa.support32Bit = true;
-        pulse.enable = true;
-      };
-    }
-  );
+    services.pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+  };
 }

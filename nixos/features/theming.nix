@@ -40,7 +40,6 @@
           matugen
           wallust
           apple-cursor
-          bibata-cursors
           adwaita-icon-theme
           (papirus-icon-theme.override { color = "black"; })
           glib
@@ -49,20 +48,11 @@
           adw-gtk3
           libsForQt5.qt5ct
           kdePackages.qt6ct
-          cava
-          waybar
-          hyprpaper
           hypridle
-          wlogout
-          waypaper
-          rofi
           awww
-          swaynotificationcenter
           wl-clipboard
           mangohud
           hyprsunset
-          nitch
-          fastfetch
         ];
 
         xdg.config.files = {

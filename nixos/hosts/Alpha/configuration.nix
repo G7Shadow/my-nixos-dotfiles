@@ -12,7 +12,6 @@
 
   flake.modules.nixos.hostAlpha =
     {
-      config,
       pkgs,
       lib,
       ...

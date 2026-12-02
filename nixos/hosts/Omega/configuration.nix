@@ -12,7 +12,6 @@
 
   flake.modules.nixos.hostOmega =
     {
-      config,
       pkgs,
       lib,
       ...

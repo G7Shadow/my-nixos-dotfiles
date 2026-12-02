@@ -1,6 +1,5 @@
-{ moduleWithSystem, ... }: {
-  flake.modules.nixos.virtualization = moduleWithSystem (
-    { ... }:
+{ ... }: {
+  flake.modules.nixos.virtualization =
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;
@@ -44,6 +43,5 @@
         virglrenderer
         looking-glass-client
       ];
-    }
-  );
+    };
 }
