@@ -1,5 +1,5 @@
 local mainMod  = "SUPER"
-local terminal = "kitty"
+local terminal = "kitty --single-instance"
 local menu     = "pkill rofi || rofi -show drun -theme ~/.config/rofi/themes/grid.rasi"
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))

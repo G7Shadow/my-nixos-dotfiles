@@ -11,6 +11,21 @@
           pkgs.thunar-media-tags-plugin
         ];
       };
+
+      # localsend 1.18.0 in the pinned nixpkgs is missing zlib from its
+      # wrapper, so it dies on launch with:
+      #   libz.so.1: cannot open shared object file
+      # Upstream fixed this with `runtimeDependencies = [ zlib ]`. Drop this
+      # wrapper once the flake's nixpkgs includes that fix.
+      localsendWithZlib = pkgs.symlinkJoin {
+        name = "localsend-${pkgs.localsend.version}";
+        paths = [ pkgs.localsend ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/localsend_app \
+            --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.zlib ]}
+        '';
+      };
     in
     {
       services.gvfs.enable = true;
@@ -34,7 +49,7 @@
           obsidian
           netflix
           onlyoffice-desktopeditors
-          localsend
+          localsendWithZlib
           prismlauncher
           zed-editor
           obs-studio
