@@ -1,6 +1,6 @@
 { moduleWithSystem, ... }: {
   flake.modules.nixos.theming = moduleWithSystem (
-    { inputs', ... }:
+    { inputs', self', ... }:
     { pkgs, config, ... }:
     let
       user = config.preferences.user.name;
@@ -48,7 +48,7 @@
           adw-gtk3
           libsForQt5.qt5ct
           kdePackages.qt6ct
-          hypridle
+          self'.packages.hypridle
           awww
           wl-clipboard
           mangohud

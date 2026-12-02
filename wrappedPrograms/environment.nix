@@ -1,11 +1,17 @@
 { inputs, ... }: {
+  # Prebuilt nix-wrapper-modules module. The wrapper sets STARSHIP_CONFIG to
+  # its generated starship.toml, so the shell only has to call `starship`.
+  flake.wrappers.starship = { wlib, ... }: {
+    imports = [ wlib.wrapperModules.starship ];
+    settings = {
+      command_timeout = 500;
+      scan_timeout = 100;
+    };
+  };
+
   perSystem =
     { pkgs, lib, self', ... }:
     let
-      starshipToml = pkgs.writeText "starship.toml" ''
-        command_timeout = 500
-        scan_timeout = 100
-      '';
       python = pkgs.python3.withPackages (
         ps: with ps; [
           pygobject3
@@ -25,7 +31,7 @@
           # shell integration
           zoxide
           fzf
-          starship
+          self'.packages.starship
           direnv
           nitch
 
@@ -61,7 +67,6 @@
           self'.packages.tmux
         ];
         env = {
-          STARSHIP_CONFIG = "${starshipToml}";
           EDITOR = lib.getExe self'.packages.neovim;
         };
       };

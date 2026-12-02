@@ -36,7 +36,7 @@
         autoload -Uz compinit && compinit -C
 
         eval "$(${pkgs.zoxide}/bin/zoxide init zsh)"
-        eval "$(${pkgs.starship}/bin/starship init zsh)"
+        eval "$(starship init zsh)"
         eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
         eval "$(${pkgs.fzf}/bin/fzf --zsh)"
 
