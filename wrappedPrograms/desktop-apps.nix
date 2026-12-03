@@ -28,6 +28,13 @@
       };
     in
     {
+      # LocalSend listens on 53317/tcp+udp. The NixOS firewall is enabled and
+      # drops those ports by default, so peers that discover this machine can
+      # never open the transfer connection (their side reports
+      # "tcp connect error: deadline has elapsed").
+      networking.firewall.allowedTCPPorts = [ 53317 ];
+      networking.firewall.allowedUDPPorts = [ 53317 ];
+
       services.gvfs.enable = true;
 
       services.dbus.packages = [
