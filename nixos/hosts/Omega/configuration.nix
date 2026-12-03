@@ -48,8 +48,10 @@
         memoryPercent = 50;
       };
 
+      # zram backs swapping; 100 moves cold pages there even with RAM free,
+      # which can add decompression stalls during gaming.
       boot.kernel.sysctl = {
-        "vm.swappiness" = 100;
+        "vm.swappiness" = 60;
         "vm.page-cluster" = 0;
       };
 
@@ -95,7 +97,6 @@
         fstrim.enable = true;
         udisks2.enable = true;
         dbus.enable = true;
-        thermald.enable = lib.mkForce false;
         qemuGuest.enable = lib.mkForce false;
         spice-vdagentd.enable = lib.mkForce false;
       };
