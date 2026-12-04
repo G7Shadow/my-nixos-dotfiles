@@ -18,6 +18,7 @@
         grim
         glib
         systemd
+        python3
       ];
     };
   };
