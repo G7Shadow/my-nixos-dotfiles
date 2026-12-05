@@ -26,7 +26,7 @@ Omega is the current daily driver. Installation details live in `PLAN.md`.
 - Use `config.preferences.user.name` instead of hardcoding `jeremyl`.
 - User packages and home files belong under `hjem.users."${config.preferences.user.name}"`.
 - Access flake packages from NixOS modules via `moduleWithSystem` and `self'.packages.*`; see `nixos/features/quickshell.nix`.
-- `wrappedPrograms/` contains `perSystem` wrappers and matching `flake.modules.nixos.*`; `desktop_programs.nix` is the meta-module.
+- `wrappedPrograms/` contains wrappers: prefer `flake.wrappers.<name>` (nix-wrapper-modules, `wlib.wrapperModules.*`) where a module exists, and `inputs.wrappers.lib.wrapPackage` for ad-hoc Lassulus wrappers. `flake.wrappers` auto-exposes `packages.<system>.<name>`. `desktop_programs.nix` defines the `desktop-packages` meta-module.
 - Most `nixos/features/*` changes affect both hosts. Put host-specific behavior in `nixos/hosts/<Host>/configuration.nix`.
 - Edit `nixos/features/config/*`, not `~/.config/*`: `wrappedPrograms/dotfiles.nix` symlinks config dirs into `~/.config`. Runtime-written files such as Quickshell `config.json` and Vesktop `quickCss.css` will appear dirty.
 - Omega-only: impermanence/disko. Do not add `persistance` or disko imports to Alpha.
