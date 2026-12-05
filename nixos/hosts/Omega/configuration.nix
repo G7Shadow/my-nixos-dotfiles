@@ -59,13 +59,7 @@
         hostName = "Omega";
         networkmanager.enable = true;
         modemmanager.enable = false;
-        firewall.trustedInterfaces = [ "tailscale0" ];
       };
-
-      services.tailscale.enable = true;
-
-      # Keep the Tailscale node identity across the tmpfs-root reboot.
-      persistance.directories = [ "/var/lib/tailscale" ];
 
       hardware.bluetooth.enable = true;
 
