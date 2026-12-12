@@ -28,6 +28,7 @@
         self.modules.nixos.quickshell
         self.modules.nixos.powersave
         self.modules.nixos.podman
+        self.modules.nixos.ssh
         self.modules.nixos.hostOmega-hardware
         self.modules.nixos.impermanence
 
