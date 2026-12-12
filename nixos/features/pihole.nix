@@ -53,6 +53,14 @@
 
       persistance.data.directories = [ "pihole" ];
 
+      # Podman does not create missing bind-mount sources here, so make them
+      # before the container starts (and on a fresh impermanent boot).
+      systemd.tmpfiles.rules = [
+        "d ${home}/pihole 0755 ${user} users -"
+        "d ${home}/pihole/etc-pihole 0755 ${user} users -"
+        "d ${home}/pihole/etc-dnsmasq.d 0755 ${user} users -"
+      ];
+
       # sops-nix alternative: after adding the sops-nix input, an age key at
       # /var/lib/sops-nix/key.txt (persisted), and secrets/omega.yaml, drop the
       # environmentFiles line above and use:
