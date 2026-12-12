@@ -53,6 +53,12 @@
 
       persistance.data.directories = [ "pihole" ];
 
+      # Let the home LAN query Pi-hole so the router can hand it out as the
+      # DNS server. Never forward port 53 from the internet: an open resolver
+      # gets abused for DNS amplification.
+      networking.firewall.allowedTCPPorts = [ 53 ];
+      networking.firewall.allowedUDPPorts = [ 53 ];
+
       # Podman does not create missing bind-mount sources here, so make them
       # before the container starts (and on a fresh impermanent boot).
       systemd.tmpfiles.rules = [
