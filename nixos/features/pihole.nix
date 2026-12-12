@@ -1,4 +1,4 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.nixos.pihole =
     { config, ... }:
     let
@@ -6,6 +6,7 @@
       home = config.users.users.${user}.home;
     in
     {
+      imports = [ self.modules.nixos.sops ];
       # Rootless containers cannot publish port 53 while unprivileged ports
       # start at 1024. 53 is the smallest value that keeps 0-52 reserved.
       boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 53;
@@ -40,15 +41,23 @@
           FTLCONF_dns_listeningMode = "all";
         };
 
-        # Contains FTLCONF_webserver_api_password=...
-        # Create it before the first switch, readable only by you:
-        #   mkdir -p ~/pihole
-        #   printf 'FTLCONF_webserver_api_password=change-me\n' > ~/pihole/pihole.env
-        #   chmod 600 ~/pihole/pihole.env
-        environmentFiles = [ "${home}/pihole/pihole.env" ];
+        # Contains FTLCONF_webserver_api_password=..., decrypted by sops-nix
+        # at boot to /run/secrets/pihole-env and owned by the rootless user.
+        environmentFiles = [ config.sops.secrets."pihole-env".path ];
 
         podman.user = user;
         autoStart = true;
+      };
+
+      sops.secrets."pihole-env" = {
+        # Top-level key in secrets/omega.yaml whose value is the env-file body.
+        key = "pihole_env";
+        owner = user;
+        group = "users";
+
+        # Changing the secret restarts the container so it picks up the new
+        # password instead of keeping the old one until the next reboot.
+        restartUnits = [ "podman-pihole.service" ];
       };
 
       persistance.data.directories = [ "pihole" ];
@@ -66,16 +75,5 @@
         "d ${home}/pihole/etc-pihole 0755 ${user} users -"
         "d ${home}/pihole/etc-dnsmasq.d 0755 ${user} users -"
       ];
-
-      # sops-nix alternative: after adding the sops-nix input, an age key at
-      # /var/lib/sops-nix/key.txt (persisted), and secrets/omega.yaml, drop the
-      # environmentFiles line above and use:
-      #
-      # sops.secrets."pihole-env" = {
-      #   key = "pihole_env";
-      #   owner = user;
-      #   restartUnits = [ "podman-pihole.service" ];
-      # };
-      # environmentFiles = [ config.sops.secrets."pihole-env".path ];
     };
 }

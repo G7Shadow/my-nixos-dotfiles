@@ -1,0 +1,7 @@
+keys:
+  - &omega age14et6fse65fnq79jma7fts7676ee3q7qulhnc83aa0t8wkuawk5psl863y7
+creation_rules:
+  - path_regex: secrets/.*\.yaml$
+    key_groups:
+      - age:
+          - *omega
