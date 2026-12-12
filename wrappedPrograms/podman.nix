@@ -1,4 +1,4 @@
-{ inputs, moduleWithSystem, ... }:
+{ inputs, self, moduleWithSystem, ... }:
 {
   perSystem =
     { pkgs, ... }:
@@ -17,6 +17,8 @@
       user = config.preferences.user.name;
     in
     {
+      imports = [ self.modules.nixos.pihole ];
+
       virtualisation.podman = {
         enable = true;
         dockerCompat = true;
