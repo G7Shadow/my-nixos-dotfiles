@@ -28,6 +28,17 @@
       };
 
       zshrc.content = ''
+        # sshd starts a *login* shell, and /etc/profile resets PATH, dropping
+        # the binaries the wrapper injected. Put back the ones the interactive
+        # shell actually calls so zoxide/starship/direnv/fzf work over SSH.
+        path=(
+          ${pkgs.zoxide}/bin
+          ${pkgs.starship}/bin
+          ${pkgs.direnv}/bin
+          ${pkgs.fzf}/bin
+          $path
+        )
+
         export EDITOR=nvim
         export HISTFILE="$HOME/.zsh_history"
         export HISTSIZE=10000

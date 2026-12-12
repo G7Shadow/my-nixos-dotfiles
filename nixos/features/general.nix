@@ -46,6 +46,16 @@
         self'.packages.nh
         tree
         direnv
+
+        # Also available outside the `environment` wrapper (e.g. SSH login
+        # shells, where /etc/profile resets PATH to this list).
+        self'.packages.neovim
+        self'.packages.htop
+        self'.packages.bat
+        self'.packages.eza
+        self'.packages.ripgrep
+        lazygit
+        fd
       ];
 
       programs.nix-ld = {
