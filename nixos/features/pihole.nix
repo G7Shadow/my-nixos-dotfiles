@@ -110,7 +110,14 @@
           # interpolated at eval time (that produced XDG_RUNTIME_DIR=/run/user/).
           # Ask for the real uid at runtime instead.
           export XDG_RUNTIME_DIR="/run/user/$(${pkgs.coreutils}/bin/id -u)"
-          exec ${pkgs.podman}/bin/podman unshare chown -R 1000:1000 \
+
+          # Use the wrapper from virtualisation.podman, not pkgs.podman: the
+          # wrapper puts the setuid newuidmap/newgidmap helpers in
+          # /run/wrappers/bin on PATH. Before the container starts there is no
+          # rootless pause namespace to join, so podman must build the uid map
+          # itself and fails without them ("command required for rootless mode
+          # with multiple IDs").
+          exec ${config.virtualisation.podman.package}/bin/podman unshare chown -R 1000:1000 \
             ${home}/pihole/etc-pihole ${home}/pihole/etc-dnsmasq.d
         '';
       };
