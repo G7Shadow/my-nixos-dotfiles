@@ -27,7 +27,11 @@
         enable = true;
         port = 9090;
         plugins = [ pkgs.cockpit-podman ];
-        openFirewall = true;
+
+        # Caddy serves Cockpit on 443 (see caddy.nix), so only expose the port
+        # directly when nothing proxies it. Browsing https://<host>:9090 hits
+        # the fallback certificate, which only covers localhost, and fails.
+        openFirewall = !config.services.caddy.enable;
 
         # By default Cockpit redirects non-localhost HTTP to HTTPS, but its
         # self-signed certificate only covers localhost/127.0.0.1 (sscg 4.x

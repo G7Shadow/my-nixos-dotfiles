@@ -6,6 +6,7 @@
     {
       config,
       pkgs,
+      lib,
       ...
     }:
     let
@@ -137,6 +138,8 @@
 
       persistance.data.directories = [ "nextcloud" ];
 
-      networking.firewall.allowedTCPPorts = [ port ];
+      # Caddy fronts Nextcloud on 443 (see caddy.nix); the container port is
+      # plain HTTP, so only expose it when nothing proxies it.
+      networking.firewall.allowedTCPPorts = lib.optionals (!config.services.caddy.enable) [ port ];
     };
 }
