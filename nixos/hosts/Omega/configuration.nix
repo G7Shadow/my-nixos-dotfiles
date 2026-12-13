@@ -28,6 +28,7 @@
         self.modules.nixos.quickshell
         self.modules.nixos.powersave
         self.modules.nixos.podman
+        self.modules.nixos.caddy
         self.modules.nixos.ssh
         self.modules.nixos.hostOmega-hardware
         self.modules.nixos.impermanence
@@ -73,6 +74,13 @@
         "http://100.65.175.24:9090"
         "https://100.65.175.24:9090"
         "http://omega:9090"
+      ];
+
+      # Serve the Caddy HTTPS site (Nextcloud) under the addresses already
+      # used for plain HTTP, so old links keep working.
+      preferences.caddy.aliases = [
+        "192.168.100.194"
+        "100.65.175.24"
       ];
 
       # Keep the Tailscale node identity across the tmpfs-root reboot.
