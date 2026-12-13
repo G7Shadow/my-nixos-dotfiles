@@ -1,6 +1,10 @@
 { self, ... }: {
   flake.modules.nixos.pihole =
-    { config, ... }:
+    {
+      config,
+      pkgs,
+      ...
+    }:
     let
       user = config.preferences.user.name;
       home = config.users.users.${user}.home;
@@ -47,6 +51,10 @@
 
         podman.user = user;
         autoStart = true;
+
+        # Pi-hole answers HOSTNAME/HOSTNAMEFQDN queries with the machine's
+        # hostname, which inside a container defaults to the container ID.
+        extraOptions = [ "--hostname=Beta" ];
       };
 
       sops.secrets."pihole-env" = {
@@ -75,5 +83,28 @@
         "d ${home}/pihole/etc-pihole 0755 ${user} users -"
         "d ${home}/pihole/etc-dnsmasq.d 0755 ${user} users -"
       ];
+
+      # tmpfiles creates these as the host user, but the container writes them
+      # as its internal `pihole` user (uid 1000, which maps to host uid 100999
+      # in the rootless user namespace). Without this, SQLite cannot create its
+      # journal files and edits fail with "attempt to write a readonly database".
+      systemd.services.pihole-fix-ownership = {
+        description = "Give Pi-hole bind mounts to the container's pihole user";
+        wantedBy = [ "podman-pihole.service" ];
+        before = [ "podman-pihole.service" ];
+        serviceConfig = {
+          Type = "oneshot";
+          User = user;
+          Group = "users";
+        };
+        environment = {
+          HOME = home;
+          XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${user}.uid}";
+        };
+        script = ''
+          exec ${pkgs.podman}/bin/podman unshare chown -R 1000:1000 \
+            ${home}/pihole/etc-pihole ${home}/pihole/etc-dnsmasq.d
+        '';
+      };
     };
 }
