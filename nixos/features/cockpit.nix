@@ -1,19 +1,45 @@
-{ ... }: {
+{ lib, ... }: {
   # Web-based system + container management. cockpit-podman talks to the
   # rootless Podman socket, which is the same one the Pi-hole container uses.
-  flake.modules.nixos.cockpit = { pkgs, ... }: {
-    services.cockpit = {
-      enable = true;
-      port = 9090;
-      plugins = [ pkgs.cockpit-podman ];
-      openFirewall = true;
+  flake.modules.nixos.cockpit =
+    { pkgs, config, ... }:
+    let
+      port = toString config.services.cockpit.port;
+      defaultOrigins = [
+        "http://localhost:${port}"
+        "https://localhost:${port}"
+        "http://127.0.0.1:${port}"
+        "https://127.0.0.1:${port}"
+        "http://${config.networking.hostName}:${port}"
+        "https://${config.networking.hostName}:${port}"
+      ];
+    in
+    {
+      # Extra scheme://host:port origins this host is browsed from, e.g. its
+      # LAN or tailnet address. Keep host-specific addresses in the host.
+      options.preferences.cockpit.origins = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        description = "Extra origins allowed to open Cockpit.";
+      };
 
-      # By default Cockpit redirects non-localhost HTTP to HTTPS. The
-      # self-signed certificate only carries SANs for localhost/127.0.0.1
-      # (sscg 4.x rejects the upstream SAN syntax, so it falls back to a cert
-      # without the hostname), which makes browsers abort the handshake. Allow
-      # plain HTTP for LAN/tailnet access instead; the network is trusted.
-      settings.WebService.AllowUnencrypted = true;
+      config.services.cockpit = {
+        enable = true;
+        port = 9090;
+        plugins = [ pkgs.cockpit-podman ];
+        openFirewall = true;
+
+        # By default Cockpit redirects non-localhost HTTP to HTTPS, but its
+        # self-signed certificate only covers localhost/127.0.0.1 (sscg 4.x
+        # rejects the upstream SAN syntax, so the fallback cert omits the
+        # hostname), which makes browsers abort the handshake. Allow plain
+        # HTTP for LAN/tailnet access instead; those networks are trusted.
+        settings.WebService.AllowUnencrypted = true;
+
+        # The NixOS module hardcodes this to https://localhost:<port>, so
+        # cockpit-ws rejects the WebSocket from every other origin ("bad
+        # Origin" in the journal) and the page renders blank.
+        allowed-origins = lib.mkForce (defaultOrigins ++ config.preferences.cockpit.origins);
+      };
     };
-  };
 }

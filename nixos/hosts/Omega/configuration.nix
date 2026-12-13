@@ -65,6 +65,16 @@
 
       services.tailscale.enable = true;
 
+      # Cockpit is browsed from these addresses (LAN and tailnet). Without
+      # them cockpit-ws rejects the WebSocket origin and the page stays blank.
+      preferences.cockpit.origins = [
+        "http://192.168.100.194:9090"
+        "https://192.168.100.194:9090"
+        "http://100.65.175.24:9090"
+        "https://100.65.175.24:9090"
+        "http://omega:9090"
+      ];
+
       # Keep the Tailscale node identity across the tmpfs-root reboot.
       persistance.directories = [ "/var/lib/tailscale" ];
 
