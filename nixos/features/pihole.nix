@@ -92,6 +92,11 @@
         description = "Give Pi-hole bind mounts to the container's pihole user";
         wantedBy = [ "podman-pihole.service" ];
         before = [ "podman-pihole.service" ];
+
+        # /run/user/<uid> must exist before podman unshare runs.
+        wants = [ "linger-users.service" ];
+        after = [ "linger-users.service" ];
+
         serviceConfig = {
           Type = "oneshot";
           User = user;
@@ -99,9 +104,12 @@
         };
         environment = {
           HOME = home;
-          XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${user}.uid}";
         };
         script = ''
+          # users.users.<name>.uid is null with mutable users, so it cannot be
+          # interpolated at eval time (that produced XDG_RUNTIME_DIR=/run/user/).
+          # Ask for the real uid at runtime instead.
+          export XDG_RUNTIME_DIR="/run/user/$(${pkgs.coreutils}/bin/id -u)"
           exec ${pkgs.podman}/bin/podman unshare chown -R 1000:1000 \
             ${home}/pihole/etc-pihole ${home}/pihole/etc-dnsmasq.d
         '';
