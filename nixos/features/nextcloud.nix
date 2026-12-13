@@ -51,8 +51,10 @@
             POSTGRES_USER = "nextcloud";
 
             # The image auto-installs on first start when these are present.
+            # Later changes need `occ config:system:set`; this list only
+            # applies to a fresh install.
             NEXTCLOUD_ADMIN_USER = user;
-            NEXTCLOUD_TRUSTED_DOMAINS = "192.168.100.194 100.65.175.24 omega localhost";
+            NEXTCLOUD_TRUSTED_DOMAINS = "192.168.100.194 100.65.175.24 omega cloud.jeremylab.duckdns.org localhost";
           };
           environmentFiles = [ config.sops.secrets."nextcloud-env".path ];
           networks = [ network ];
