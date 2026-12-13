@@ -17,7 +17,10 @@
       user = config.preferences.user.name;
     in
     {
-      imports = [ self.modules.nixos.pihole ];
+      imports = [
+        self.modules.nixos.pihole
+        self.modules.nixos.cockpit
+      ];
 
       virtualisation.podman = {
         enable = true;
