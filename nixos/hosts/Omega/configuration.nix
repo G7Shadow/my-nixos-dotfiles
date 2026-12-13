@@ -87,8 +87,14 @@
       # Other web services get their own HTTPS names. These names need local
       # DNS records in Pi-hole pointing at 192.168.100.194.
       preferences.caddy.sites = {
-        "dns.omega" = "127.0.0.1:8080";
-        "cockpit.omega" = "127.0.0.1:9090";
+        # Pi-hole's UI lives under /admin/, so send the bare name there.
+        "dns.omega" = {
+          upstream = "127.0.0.1:8080";
+          rootRedirect = "/admin/";
+        };
+        "cockpit.omega" = {
+          upstream = "127.0.0.1:9090";
+        };
       };
 
       # Keep the Tailscale node identity across the tmpfs-root reboot.

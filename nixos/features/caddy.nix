@@ -24,22 +24,39 @@
       # its own (`dns.omega`, `cockpit.omega`, ...). Those names must resolve
       # to this host: add them as local DNS records in Pi-hole.
       options.preferences.caddy.sites = lib.mkOption {
-        type = lib.types.attrsOf lib.types.str;
+        type = lib.types.attrsOf (lib.types.submodule {
+          options = {
+            upstream = lib.mkOption {
+              type = lib.types.str;
+              description = "Plain HTTP `host:port` on localhost this name forwards to.";
+            };
+            rootRedirect = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              description = ''
+                Where to redirect a request for exactly `/`. Some apps serve
+                nothing at the root and live under a subpath instead, for
+                example Pi-hole at `/admin/`.
+              '';
+            };
+          };
+        });
         default = { };
-        description = ''
-          Extra sites to serve over HTTPS, mapping a hostname to the plain
-          HTTP `host:port` upstream on localhost.
-        '';
+        description = "Extra sites to serve over HTTPS.";
       };
 
       config.services.caddy = {
         enable = true;
 
         virtualHosts =
-          lib.mapAttrs (name: upstream: {
+          lib.mapAttrs (name: site: {
             extraConfig = ''
               tls internal
-              reverse_proxy ${upstream}
+              ${lib.optionalString (site.rootRedirect != null) ''
+                @root path /
+                redir @root ${site.rootRedirect} 302
+              ''}
+              reverse_proxy ${site.upstream}
             '';
           }) config.preferences.caddy.sites
           // {
