@@ -97,38 +97,6 @@
         };
       };
 
-      # Publicly trusted certificates for the DuckDNS names. DuckDNS can only
-      # answer the ACME challenge for the zone itself, so one wildcard
-      # certificate covers every name; the site block routes by host.
-      preferences.caddy.acme.email = "l.jeremy.822001@gmail.com";
-
-      preferences.caddy.extraVirtualHosts."*.jeremylab.duckdns.org" = ''
-        @dnsroot {
-          host dns.jeremylab.duckdns.org
-          path /
-        }
-        redir @dnsroot /admin/ 302
-
-        @cloud host cloud.jeremylab.duckdns.org
-        handle @cloud {
-          reverse_proxy 127.0.0.1:8081
-        }
-
-        @dns host dns.jeremylab.duckdns.org
-        handle @dns {
-          reverse_proxy 127.0.0.1:8080
-        }
-
-        @cockpit host cockpit.jeremylab.duckdns.org
-        handle @cockpit {
-          reverse_proxy 127.0.0.1:9090
-        }
-
-        handle {
-          respond "not found" 404
-        }
-      '';
-
       # Keep the Tailscale node identity across the tmpfs-root reboot.
       persistance.directories = [ "/var/lib/tailscale" ];
 
