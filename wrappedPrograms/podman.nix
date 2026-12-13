@@ -20,6 +20,7 @@
       imports = [
         self.modules.nixos.pihole
         self.modules.nixos.cockpit
+        self.modules.nixos.nextcloud
       ];
 
       virtualisation.podman = {
