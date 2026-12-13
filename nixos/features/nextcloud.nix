@@ -77,8 +77,13 @@
       # and the auto-created default `podman` network has DNS disabled, so
       # create a dedicated one first. Same idea as the pihole ownership
       # oneshot: a small service that makes the runtime state podman needs.
-      systemd.services.nextcloud-network = {
-        description = "Create the Podman network for Nextcloud";
+      #
+      # It also makes the bind-mount sources. tmpfiles is not enough: on a
+      # switch that adds the `nextcloud` persistence directory, tmpfiles runs
+      # first and `home-${user}-nextcloud.mount` then mounts over the
+      # directories it just created, hiding them.
+      systemd.services.nextcloud-setup = {
+        description = "Prepare the Podman network and data directories for Nextcloud";
         wantedBy = [ "multi-user.target" ];
         before = [
           "podman-nextcloud.service"
@@ -100,6 +105,10 @@
           # users.users.<name>.uid is null with mutable users, so ask at runtime.
           export XDG_RUNTIME_DIR="/run/user/$(${pkgs.coreutils}/bin/id -u)"
 
+          # Podman does not create missing bind-mount sources.
+          ${pkgs.coreutils}/bin/mkdir -p ${home}/nextcloud/html ${home}/nextcloud/db
+          ${pkgs.coreutils}/bin/chmod 0700 ${home}/nextcloud/db
+
           # Use the NixOS wrapper, not pkgs.podman: it puts newuidmap/newgidmap
           # from /run/wrappers/bin on PATH, which rootless podman needs.
           ${podman}/bin/podman network exists ${network} ||
@@ -107,14 +116,14 @@
         '';
       };
 
-      # Bringing either container up by hand must create the network too.
+      # Bringing either container up by hand must prepare things first.
       systemd.services.podman-nextcloud-db = {
-        wants = [ "nextcloud-network.service" ];
-        after = [ "nextcloud-network.service" ];
+        wants = [ "nextcloud-setup.service" ];
+        after = [ "nextcloud-setup.service" ];
       };
       systemd.services.podman-nextcloud = {
-        wants = [ "nextcloud-network.service" ];
-        after = [ "nextcloud-network.service" ];
+        wants = [ "nextcloud-setup.service" ];
+        after = [ "nextcloud-setup.service" ];
       };
 
       # Podman does not create missing bind-mount sources.
