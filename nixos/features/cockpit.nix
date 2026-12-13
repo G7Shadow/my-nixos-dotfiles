@@ -36,6 +36,12 @@
         # HTTP for LAN/tailnet access instead; those networks are trusted.
         settings.WebService.AllowUnencrypted = true;
 
+        # TLS ends at Caddy, which forwards the original scheme. Without this
+        # cockpit-ws thinks the request was plain HTTP and emits an http/ws
+        # Content-Security-Policy, which browsers block as mixed content on an
+        # https page (the UI then stays blank).
+        settings.WebService.ProtocolHeader = "X-Forwarded-Proto";
+
         # The NixOS module hardcodes this to https://localhost:<port>, so
         # cockpit-ws rejects the WebSocket from every other origin ("bad
         # Origin" in the journal) and the page renders blank.

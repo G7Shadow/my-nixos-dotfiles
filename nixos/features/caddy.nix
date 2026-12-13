@@ -20,28 +20,49 @@
         '';
       };
 
-      config = {
-        services.caddy = {
-          enable = true;
+      # Caddy routes by hostname, so every additional service needs a name of
+      # its own (`dns.omega`, `cockpit.omega`, ...). Those names must resolve
+      # to this host: add them as local DNS records in Pi-hole.
+      options.preferences.caddy.sites = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = { };
+        description = ''
+          Extra sites to serve over HTTPS, mapping a hostname to the plain
+          HTTP `host:port` upstream on localhost.
+        '';
+      };
 
-          virtualHosts.${site} = {
-            serverAliases = config.preferences.caddy.aliases;
+      config.services.caddy = {
+        enable = true;
+
+        virtualHosts =
+          lib.mapAttrs (name: upstream: {
             extraConfig = ''
               tls internal
-              reverse_proxy 127.0.0.1:8081
+              reverse_proxy ${upstream}
             '';
+          }) config.preferences.caddy.sites
+          // {
+            # Nextcloud is the main site, also served under the host's
+            # addresses so existing bookmarks keep working.
+            ${site} = {
+              serverAliases = config.preferences.caddy.aliases;
+              extraConfig = ''
+                tls internal
+                reverse_proxy 127.0.0.1:8081
+              '';
+            };
           };
-        };
-
-        # The service runs as the unprivileged `caddy` user but owns 80/443.
-        systemd.services.caddy.serviceConfig.AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-
-        networking.firewall.allowedTCPPorts = [ 80 443 ];
-
-        # Caddy keeps its internal CA and issued certificates here. Persist it:
-        # otherwise the root certificate changes on every boot (tmpfs root) and
-        # every device would have to trust a new one.
-        persistance.directories = [ "/var/lib/caddy" ];
       };
+
+      # The service runs as the unprivileged `caddy` user but owns 80/443.
+      config.systemd.services.caddy.serviceConfig.AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+
+      config.networking.firewall.allowedTCPPorts = [ 80 443 ];
+
+      # Caddy keeps its internal CA and issued certificates here. Persist it:
+      # otherwise the root certificate changes on every boot (tmpfs root) and
+      # every device would have to trust a new one.
+      config.persistance.directories = [ "/var/lib/caddy" ];
     };
 }

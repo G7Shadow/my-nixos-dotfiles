@@ -74,6 +74,7 @@
         "http://100.65.175.24:9090"
         "https://100.65.175.24:9090"
         "http://omega:9090"
+        "https://cockpit.omega"
       ];
 
       # Serve the Caddy HTTPS site (Nextcloud) under the addresses already
@@ -82,6 +83,13 @@
         "192.168.100.194"
         "100.65.175.24"
       ];
+
+      # Other web services get their own HTTPS names. These names need local
+      # DNS records in Pi-hole pointing at 192.168.100.194.
+      preferences.caddy.sites = {
+        "dns.omega" = "127.0.0.1:8080";
+        "cockpit.omega" = "127.0.0.1:9090";
+      };
 
       # Keep the Tailscale node identity across the tmpfs-root reboot.
       persistance.directories = [ "/var/lib/tailscale" ];
