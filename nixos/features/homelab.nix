@@ -21,7 +21,17 @@
     # on 443, cockpit on 9090) without opening ports on the LAN interface.
     networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
-    services.tailscale.enable = true;
+    services.tailscale = {
+      enable = true;
+
+      # Phones and other tailnet clients off the LAN reach the homelab by the
+      # same names and addresses as at home: this host is advertised as a
+      # one-machine subnet route, nothing else on 192.168.100.0/24 is exposed.
+      # The route must be approved once in the admin console
+      # (Machines -> Omega -> Edit route settings).
+      useRoutingFeatures = "server";
+      extraSetFlags = [ "--advertise-routes=192.168.100.194/32" ];
+    };
 
     # Keep the Tailscale node identity across the tmpfs-root reboot.
     persistance.directories = [ "/var/lib/tailscale" ];
