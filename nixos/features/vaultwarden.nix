@@ -51,10 +51,10 @@
           DOMAIN = "https://vault.omega";
 
           # Single-user instance: nobody can register from the login page or
-          # be invited. Set to "true" temporarily when creating an account
-          # without SMTP (there is no invite link to click), then back to
-          # "false" and switch again.
-          SIGNUPS_ALLOWED = "true"; # TEMPORARY — revert after registering
+          # be invited. To create an account without SMTP, set this to "true"
+          # temporarily, register, then back to "false" and switch again
+          # (there is no invite link to click when mail is disabled).
+          SIGNUPS_ALLOWED = "false";
           INVITATIONS_ALLOWED = "false";
 
           # Features that widen the attack surface or depend on email, which
@@ -121,6 +121,14 @@
       # Podman does not create missing bind-mount sources. The container runs
       # as root inside its own user namespace, which maps to the host user,
       # so the data directory only has to be private to that user.
-      systemd.tmpfiles.rules = [ "d ${home}/vaultwarden 0700 ${user} users -" ];
+      #
+      # The second rule drops a runtime config.json: the admin panel's Save
+      # button writes one there, and Vaultwarden lets that file override the
+      # environment variables set above. Configuration belongs in this module,
+      # so any such file is discarded whenever tmpfiles runs.
+      systemd.tmpfiles.rules = [
+        "d ${home}/vaultwarden 0700 ${user} users -"
+        "R ${home}/vaultwarden/config.json"
+      ];
     };
 }

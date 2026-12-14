@@ -55,18 +55,19 @@
       "cockpit.omega" = {
         upstream = "127.0.0.1:9090";
       };
-      # Vaultwarden binds to loopback only; this is the sole way in. The
-      # headers are set here rather than by the app: no framing, no referrer
-      # leakage to other origins, no sniffing, and HSTS so a typo cannot
-      # downgrade to http.
+      # Vaultwarden binds to loopback only; this is the sole way in.
+      #
+      # Only HSTS and Permissions-Policy are added here. The app already sends
+      # its own CSP, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options and
+      # Referrer-Policy, and it deliberately omits X-Frame-Options on the
+      # 2FA-connector page so the browser extension can embed it. Overriding
+      # those from the proxy breaks that flow, which the admin diagnostics
+      # page checks for (see "HTTP Response Checks").
       "vault.omega" = {
         upstream = "127.0.0.1:8222";
         extraConfig = ''
           header {
             Strict-Transport-Security "max-age=31536000"
-            X-Content-Type-Options "nosniff"
-            X-Frame-Options "DENY"
-            Referrer-Policy "no-referrer"
             Permissions-Policy "camera=(), microphone=(), geolocation=()"
             -Server
           }
