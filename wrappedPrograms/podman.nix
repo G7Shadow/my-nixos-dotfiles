@@ -1,4 +1,4 @@
-{ inputs, self, moduleWithSystem, ... }:
+{ inputs, moduleWithSystem, ... }:
 {
   perSystem =
     { pkgs, ... }:
@@ -17,11 +17,9 @@
       user = config.preferences.user.name;
     in
     {
-      imports = [
-        self.modules.nixos.pihole
-        self.modules.nixos.cockpit
-        self.modules.nixos.nextcloud
-      ];
+      # The services that run on top of podman (pihole, cockpit, nextcloud,
+      # vaultwarden) are gathered in nixos/features/homelab.nix, so this
+      # module only configures the runtime itself.
 
       virtualisation.podman = {
         enable = true;

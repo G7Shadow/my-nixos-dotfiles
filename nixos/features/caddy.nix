@@ -39,6 +39,14 @@
                 example Pi-hole at `/admin/`.
               '';
             };
+            extraConfig = lib.mkOption {
+              type = lib.types.lines;
+              default = "";
+              description = ''
+                Raw Caddyfile directives appended to the site block, for
+                response headers or other per-site tuning.
+              '';
+            };
           };
         });
         default = { };
@@ -57,6 +65,7 @@
                 redir @root ${siteConfig.rootRedirect} 302
               ''}
               reverse_proxy ${siteConfig.upstream}
+              ${siteConfig.extraConfig}
             '';
           }) config.preferences.caddy.sites
           // {

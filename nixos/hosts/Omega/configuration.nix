@@ -27,8 +27,7 @@
         self.modules.nixos.quadra
         self.modules.nixos.quickshell
         self.modules.nixos.powersave
-        self.modules.nixos.podman
-        self.modules.nixos.caddy
+        self.modules.nixos.homelab
         self.modules.nixos.ssh
         self.modules.nixos.hostOmega-hardware
         self.modules.nixos.impermanence
@@ -61,44 +60,7 @@
         hostName = "Omega";
         networkmanager.enable = true;
         modemmanager.enable = false;
-        firewall.trustedInterfaces = [ "tailscale0" ];
       };
-
-      services.tailscale.enable = true;
-
-      # Cockpit is browsed from these addresses (LAN and tailnet). Without
-      # them cockpit-ws rejects the WebSocket origin and the page stays blank.
-      preferences.cockpit.origins = [
-        "http://192.168.100.194:9090"
-        "https://192.168.100.194:9090"
-        "http://100.65.175.24:9090"
-        "https://100.65.175.24:9090"
-        "http://omega:9090"
-        "https://cockpit.omega"
-      ];
-
-      # Serve the Caddy HTTPS site (Nextcloud) under the addresses already
-      # used for plain HTTP, so old links keep working.
-      preferences.caddy.aliases = [
-        "192.168.100.194"
-        "100.65.175.24"
-      ];
-
-      # Other web services get their own HTTPS names. These names need local
-      # DNS records in Pi-hole pointing at 192.168.100.194.
-      preferences.caddy.sites = {
-        # Pi-hole's UI lives under /admin/, so send the bare name there.
-        "dns.omega" = {
-          upstream = "127.0.0.1:8080";
-          rootRedirect = "/admin/";
-        };
-        "cockpit.omega" = {
-          upstream = "127.0.0.1:9090";
-        };
-      };
-
-      # Keep the Tailscale node identity across the tmpfs-root reboot.
-      persistance.directories = [ "/var/lib/tailscale" ];
 
       hardware.bluetooth.enable = true;
 
