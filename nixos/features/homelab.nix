@@ -15,6 +15,7 @@
       self.modules.nixos.pihole
       self.modules.nixos.nextcloud
       self.modules.nixos.vaultwarden
+      self.modules.nixos.uptime-kuma
     ];
 
     # Trust the overlay so tailnet clients reach the services directly (Caddy
