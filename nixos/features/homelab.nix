@@ -52,17 +52,20 @@
     ];
 
     # Serve the Caddy HTTPS site (Nextcloud) under the addresses already used
-    # for plain HTTP, so old links keep working.
+    # for plain HTTP, so old links keep working, plus its service name.
     preferences.caddy.aliases = [
       "192.168.100.194"
       "100.65.175.24"
+      "nextcloud.omega"
     ];
 
-    # Other web services get their own HTTPS names. These names need local DNS
-    # records in Pi-hole pointing at 192.168.100.194.
+    # Every service is reachable under its own name. These names need local DNS
+    # records in Pi-hole pointing at 192.168.100.194 (dns.hosts in Pi-hole).
     preferences.caddy.sites = {
       # Pi-hole's UI lives under /admin/, so send the bare name there.
-      "dns.omega" = {
+      # `dns.omega` is kept as an alias for old bookmarks.
+      "pihole.omega" = {
+        serverAliases = [ "dns.omega" ];
         upstream = "127.0.0.1:8080";
         rootRedirect = "/admin/";
       };
@@ -77,7 +80,11 @@
       # 2FA-connector page so the browser extension can embed it. Overriding
       # those from the proxy breaks that flow, which the admin diagnostics
       # page checks for (see "HTTP Response Checks").
-      "vault.omega" = {
+      #
+      # `vault.omega` is kept as an alias for old bookmarks and for clients
+      # already configured with it.
+      "vaultwarden.omega" = {
+        serverAliases = [ "vault.omega" ];
         upstream = "127.0.0.1:8222";
         extraConfig = ''
           header {
@@ -88,9 +95,9 @@
         '';
       };
       # Same vault under the tailnet's MagicDNS name. Phone apps (Bitwarden in
-      # particular) cannot use vault.omega: iOS resolves local names through
-      # DoH/MagicDNS, so *.omega never reaches Pi-hole and the app reports an
-      # error before any request leaves the device. omega.tail2996b2.ts.net is
+      # particular) cannot use *.omega: iOS resolves local names through
+      # DoH/MagicDNS, so those never reach Pi-hole and the app reports an error
+      # before any request leaves the device. omega.tail2996b2.ts.net is
       # answered by Tailscale itself on every device, with no DNS setup at all.
       "omega.tail2996b2.ts.net" = {
         upstream = "127.0.0.1:8222";
