@@ -29,10 +29,10 @@
           on-timeout = "hyprctl dispatch dpms off";
           on-resume = "hyprctl dispatch dpms on && brightnessctl -r";
         }
-        {
-          timeout = 1800;
-          on-timeout = "systemctl suspend";
-        }
+        # No suspend listener on purpose: this laptop also serves the homelab
+        # containers, which must stay up while the lid is closed or the screen
+        # is dimmed/locked. Suspend is still available manually from the
+        # Quickshell power menu.
       ];
     };
   };
