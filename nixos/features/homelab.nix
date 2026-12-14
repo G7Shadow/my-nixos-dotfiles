@@ -45,6 +45,10 @@
       "https://100.65.175.24:9090"
       "http://omega:9090"
       "https://cockpit.omega"
+      # MagicDNS name: resolves on every tailnet device, anywhere, without
+      # split DNS or a trusted certificate. This is the phone URL.
+      "http://omega.tail2996b2.ts.net:9090"
+      "https://omega.tail2996b2.ts.net:9090"
     ];
 
     # Serve the Caddy HTTPS site (Nextcloud) under the addresses already used
