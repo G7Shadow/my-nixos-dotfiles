@@ -85,10 +85,16 @@
 
       # Podman does not create missing bind-mount sources here, so make them
       # before the container starts (and on a fresh impermanent boot).
+      #
+      # Owner/group are left as "-": these rules run again on every switch and
+      # would otherwise reset the directories to the host user, undoing the
+      # chown below. FTL runs as the image's pihole user and needs to create
+      # files in them (dnsmasq.conf.temp), which fails with "Permission
+      # denied" when the directory belongs to root.
       systemd.tmpfiles.rules = [
-        "d ${home}/pihole 0755 ${user} users -"
-        "d ${home}/pihole/etc-pihole 0755 ${user} users -"
-        "d ${home}/pihole/etc-dnsmasq.d 0755 ${user} users -"
+        "d ${home}/pihole 0755 - - -"
+        "d ${home}/pihole/etc-pihole 0755 - - -"
+        "d ${home}/pihole/etc-dnsmasq.d 0755 - - -"
       ];
 
       # tmpfiles creates these as the host user, but the container writes them
