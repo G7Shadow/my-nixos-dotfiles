@@ -110,7 +110,9 @@
 
           # Podman does not create missing bind-mount sources.
           ${pkgs.coreutils}/bin/mkdir -p ${home}/nextcloud/html ${home}/nextcloud/db
-          ${pkgs.coreutils}/bin/chmod 0700 ${home}/nextcloud/db
+
+          # Do not chmod the db directory here: it belongs to the postgres user
+          # inside the container, and an unprivileged chmod would fail.
 
           # Use the NixOS wrapper, not pkgs.podman: it puts newuidmap/newgidmap
           # from /run/wrappers/bin on PATH, which rootless podman needs.
@@ -129,11 +131,15 @@
         after = [ "nextcloud-setup.service" ];
       };
 
-      # Podman does not create missing bind-mount sources.
+      # Podman does not create missing bind-mount sources. Owner/group are "-"
+      # so a switch (which re-runs these rules) cannot take the directories away
+      # from the accounts that write them: PostgreSQL runs as its own uid inside
+      # the container and fails with "Permission denied" on its data directory
+      # if this rule resets it to the host user.
       systemd.tmpfiles.rules = [
-        "d ${home}/nextcloud 0755 ${user} users -"
-        "d ${home}/nextcloud/html 0755 ${user} users -"
-        "d ${home}/nextcloud/db 0700 ${user} users -"
+        "d ${home}/nextcloud 0755 - - -"
+        "d ${home}/nextcloud/html 0755 - - -"
+        "d ${home}/nextcloud/db 0700 - - -"
       ];
 
       persistance.data.directories = [ "nextcloud" ];
