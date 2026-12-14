@@ -50,9 +50,11 @@
           # web vault generates. Change this together with the Caddy site.
           DOMAIN = "https://vault.omega";
 
-          # Single-user instance: accounts are created from /admin instead of
-          # by anyone who finds the login page, and nobody can be invited.
-          SIGNUPS_ALLOWED = "false";
+          # Single-user instance: nobody can register from the login page or
+          # be invited. Set to "true" temporarily when creating an account
+          # without SMTP (there is no invite link to click), then back to
+          # "false" and switch again.
+          SIGNUPS_ALLOWED = "true"; # TEMPORARY — revert after registering
           INVITATIONS_ALLOWED = "false";
 
           # Features that widen the attack surface or depend on email, which
