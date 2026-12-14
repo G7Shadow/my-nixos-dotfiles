@@ -30,14 +30,6 @@
               type = lib.types.str;
               description = "Plain HTTP `host:port` on localhost this name forwards to.";
             };
-            serverAliases = lib.mkOption {
-              type = lib.types.listOf lib.types.str;
-              default = [ ];
-              description = ''
-                Extra names that serve this same site, e.g. a legacy name kept
-                working after a rename.
-              '';
-            };
             rootRedirect = lib.mkOption {
               type = lib.types.nullOr lib.types.str;
               default = null;
@@ -66,7 +58,6 @@
 
         virtualHosts =
           lib.mapAttrs (name: siteConfig: {
-            serverAliases = siteConfig.serverAliases;
             extraConfig = ''
               tls internal
               ${lib.optionalString (siteConfig.rootRedirect != null) ''

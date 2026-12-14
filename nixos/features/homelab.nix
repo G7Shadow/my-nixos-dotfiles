@@ -63,9 +63,7 @@
     # records in Pi-hole pointing at 192.168.100.194 (dns.hosts in Pi-hole).
     preferences.caddy.sites = {
       # Pi-hole's UI lives under /admin/, so send the bare name there.
-      # `dns.omega` is kept as an alias for old bookmarks.
       "pihole.omega" = {
-        serverAliases = [ "dns.omega" ];
         upstream = "127.0.0.1:8080";
         rootRedirect = "/admin/";
       };
@@ -80,11 +78,7 @@
       # 2FA-connector page so the browser extension can embed it. Overriding
       # those from the proxy breaks that flow, which the admin diagnostics
       # page checks for (see "HTTP Response Checks").
-      #
-      # `vault.omega` is kept as an alias for old bookmarks and for clients
-      # already configured with it.
       "vaultwarden.omega" = {
-        serverAliases = [ "vault.omega" ];
         upstream = "127.0.0.1:8222";
         extraConfig = ''
           header {
