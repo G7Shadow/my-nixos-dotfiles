@@ -87,6 +87,21 @@
           }
         '';
       };
+      # Same vault under the tailnet's MagicDNS name. Phone apps (Bitwarden in
+      # particular) cannot use vault.omega: iOS resolves local names through
+      # DoH/MagicDNS, so *.omega never reaches Pi-hole and the app reports an
+      # error before any request leaves the device. omega.tail2996b2.ts.net is
+      # answered by Tailscale itself on every device, with no DNS setup at all.
+      "omega.tail2996b2.ts.net" = {
+        upstream = "127.0.0.1:8222";
+        extraConfig = ''
+          header {
+            Strict-Transport-Security "max-age=31536000"
+            Permissions-Policy "camera=(), microphone=(), geolocation=()"
+            -Server
+          }
+        '';
+      };
     };
   };
 }
