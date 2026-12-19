@@ -22,6 +22,8 @@
           HUB_URL = "http://127.0.0.1:${toString hubPort}";
           # Public key from Beszel hub (Add System).
           KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIa+QZN2dA4s1k5BlXDiT8WbDMWJ8QzY/zqZd0Ww9uz6";
+          # Monitor the user's rootless Podman containers (socket is jeremyl uid 1000).
+          DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
         };
       };
 
@@ -37,6 +39,7 @@
       users.users.beszel-agent = {
         isSystemUser = true;
         group = "beszel-agent";
+        extraGroups = [ "users" ]; # read rootless podman socket
         home = "/var/lib/beszel-agent";
       };
       users.groups.beszel-agent = { };
