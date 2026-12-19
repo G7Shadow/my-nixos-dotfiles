@@ -4,7 +4,7 @@
   # local agent and copy its public key into services.beszel.agent.environment.KEY
   # (or move it to a sops-managed environmentFile).
   flake.modules.nixos.beszel =
-    { config, ... }:
+    { config, lib, ... }:
     let
       hubPort = 8090;
     in
@@ -24,6 +24,41 @@
           KEY = "";
         };
       };
+
+      # The upstream modules use DynamicUser + StateDirectory, which conflicts
+      # with pre-created/persisted /var/lib dirs on Omega. Use static users.
+      users.users.beszel-hub = {
+        isSystemUser = true;
+        group = "beszel-hub";
+        home = "/var/lib/beszel-hub";
+      };
+      users.groups.beszel-hub = { };
+
+      users.users.beszel-agent = {
+        isSystemUser = true;
+        group = "beszel-agent";
+        home = "/var/lib/beszel-agent";
+      };
+      users.groups.beszel-agent = { };
+
+      systemd.services.beszel-hub.serviceConfig = {
+        DynamicUser = lib.mkForce false;
+        User = "beszel-hub";
+        Group = "beszel-hub";
+      };
+
+      systemd.services.beszel-agent.serviceConfig = {
+        DynamicUser = lib.mkForce false;
+        User = "beszel-agent";
+        Group = "beszel-agent";
+      };
+
+      # Ensure dirs exist with the right owner (also fixes previously
+      # root-owned dirs left by DynamicUser/StateDirectory attempts).
+      systemd.tmpfiles.rules = [
+        "d /var/lib/beszel-hub 0700 beszel-hub beszel-hub -"
+        "d /var/lib/beszel-agent 0700 beszel-agent beszel-agent -"
+      ];
 
       # Keep hub/agent state across Omega's impermanent reboots.
       persistance.directories = [
