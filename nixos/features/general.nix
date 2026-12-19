@@ -56,6 +56,9 @@
         self'.packages.ripgrep
         lazygit
         fd
+
+        # So SSH sessions from Kitty don't fail with "unknown terminal type".
+        kitty.terminfo
       ];
 
       programs.nix-ld = {

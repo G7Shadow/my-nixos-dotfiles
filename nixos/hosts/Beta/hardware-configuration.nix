@@ -1,9 +1,8 @@
-{ config, lib, ... }:
 {
   # Dell Latitude E5450: Intel i5 (Haswell), Intel iGPU, Intel Wi-Fi, SATA HDD.
   # Headless server, so no desktop/GPU stack is enabled here.
   flake.modules.nixos.hostBeta-hardware =
-    { modulesPath, ... }:
+    { config, lib, modulesPath, ... }:
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
