@@ -20,8 +20,8 @@
         environment = {
           LISTEN = "127.0.0.1:45876";
           HUB_URL = "http://127.0.0.1:${toString hubPort}";
-          # TODO: set to the public key shown by the Beszel hub when adding this system.
-          KEY = "";
+          # Public key from Beszel hub (Add System).
+          KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIa+QZN2dA4s1k5BlXDiT8WbDMWJ8QzY/zqZd0Ww9uz6";
         };
       };
 
