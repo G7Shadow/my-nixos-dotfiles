@@ -11,51 +11,30 @@
     imports = [
       self.modules.nixos.podman
       self.modules.nixos.caddy
-      self.modules.nixos.cockpit
       self.modules.nixos.pihole
       self.modules.nixos.nextcloud
       self.modules.nixos.vaultwarden
     ];
 
-    # Trust the overlay so tailnet clients reach the services directly (Caddy
-    # on 443, cockpit on 9090) without opening ports on the LAN interface.
-    networking.firewall.trustedInterfaces = [ "tailscale0" ];
+    # Trust the NetBird WireGuard interface so mesh peers reach the services
+    # directly (Caddy on 443) without opening ports on the LAN interface.
+    networking.firewall.trustedInterfaces = [ "wt0" ];
 
-    services.tailscale = {
+    services.netbird = {
       enable = true;
 
-      # Phones and other tailnet clients off the LAN reach the homelab by the
-      # same names and addresses as at home: this host is advertised as a
-      # one-machine subnet route, nothing else on 192.168.100.0/24 is exposed.
-      # The route must be approved once in the admin console
-      # (Machines -> Omega -> Edit route settings).
-      useRoutingFeatures = "server";
-      extraSetFlags = [ "--advertise-routes=192.168.100.194/32" ];
+      # Enable routing features (loose reverse-path filtering + IP forwarding)
+      # so this node can be used as a NetBird routing peer if needed later.
+      useRoutingFeatures = "both";
     };
 
-    # Keep the Tailscale node identity across the tmpfs-root reboot.
-    persistance.directories = [ "/var/lib/tailscale" ];
-
-    # Cockpit is browsed from these addresses (LAN and tailnet). Without them
-    # cockpit-ws rejects the WebSocket origin and the page stays blank.
-    preferences.cockpit.origins = [
-      "http://192.168.100.194:9090"
-      "https://192.168.100.194:9090"
-      "http://100.65.175.24:9090"
-      "https://100.65.175.24:9090"
-      "http://omega:9090"
-      "https://cockpit.omega"
-      # MagicDNS name: resolves on every tailnet device, anywhere, without
-      # split DNS or a trusted certificate. This is the phone URL.
-      "http://omega.tail2996b2.ts.net:9090"
-      "https://omega.tail2996b2.ts.net:9090"
-    ];
+    # Keep the NetBird identity/keys across the tmpfs-root reboot.
+    persistance.directories = [ "/var/lib/netbird" ];
 
     # Serve the Caddy HTTPS site (Nextcloud) under the addresses already used
     # for plain HTTP, so old links keep working, plus its service name.
     preferences.caddy.aliases = [
       "192.168.100.194"
-      "100.65.175.24"
       "nextcloud.omega"
     ];
 
@@ -67,9 +46,6 @@
         upstream = "127.0.0.1:8080";
         rootRedirect = "/admin/";
       };
-      "cockpit.omega" = {
-        upstream = "127.0.0.1:9090";
-      };
       # Vaultwarden binds to loopback only; this is the sole way in.
       #
       # Only HSTS and Permissions-Policy are added here. The app already sends
@@ -79,21 +55,6 @@
       # those from the proxy breaks that flow, which the admin diagnostics
       # page checks for (see "HTTP Response Checks").
       "vaultwarden.omega" = {
-        upstream = "127.0.0.1:8222";
-        extraConfig = ''
-          header {
-            Strict-Transport-Security "max-age=31536000"
-            Permissions-Policy "camera=(), microphone=(), geolocation=()"
-            -Server
-          }
-        '';
-      };
-      # Same vault under the tailnet's MagicDNS name. Phone apps (Bitwarden in
-      # particular) cannot use *.omega: iOS resolves local names through
-      # DoH/MagicDNS, so those never reach Pi-hole and the app reports an error
-      # before any request leaves the device. omega.tail2996b2.ts.net is
-      # answered by Tailscale itself on every device, with no DNS setup at all.
-      "omega.tail2996b2.ts.net" = {
         upstream = "127.0.0.1:8222";
         extraConfig = ''
           header {

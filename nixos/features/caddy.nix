@@ -21,8 +21,8 @@
       };
 
       # Caddy routes by hostname, so every additional service needs a name of
-      # its own (`dns.omega`, `cockpit.omega`, ...). Those names must resolve
-      # to this host: add them as local DNS records in Pi-hole.
+      # its own (`pihole.omega`, `vaultwarden.omega`, ...). Those names must
+      # resolve to this host: add them as local DNS records in Pi-hole.
       options.preferences.caddy.sites = lib.mkOption {
         type = lib.types.attrsOf (lib.types.submodule {
           options = {
