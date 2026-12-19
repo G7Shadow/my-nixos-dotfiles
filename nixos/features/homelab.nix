@@ -14,6 +14,7 @@
       self.modules.nixos.pihole
       self.modules.nixos.nextcloud
       self.modules.nixos.vaultwarden
+      self.modules.nixos.glance
     ];
 
     # Trust the NetBird WireGuard interface so mesh peers reach the services
