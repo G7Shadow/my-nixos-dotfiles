@@ -4,9 +4,10 @@
   # local agent and copy its public key into services.beszel.agent.environment.KEY
   # (or move it to a sops-managed environmentFile).
   flake.modules.nixos.beszel =
-    { config, lib, ... }:
+    { config, lib, pkgs, ... }:
     let
       hubPort = 8090;
+      podmanRuntimeDir = "/run/user/1000"; # jeremyl (rootless podman)
     in
     {
       services.beszel.hub = {
@@ -54,6 +55,14 @@
         DynamicUser = lib.mkForce false;
         User = "beszel-agent";
         Group = "beszel-agent";
+        # Allow traversal to jeremyl's rootless podman socket (/run/user/1000 is 0700).
+        ExecStartPre = lib.mkAfter [
+          "+${pkgs.writeShellScript "beszel-agent-podman-acl" ''
+            if [ -d ${podmanRuntimeDir}/podman ]; then
+              ${pkgs.acl}/bin/setfacl -m u:beszel-agent:rx ${podmanRuntimeDir} ${podmanRuntimeDir}/podman
+            fi
+          ''}"
+        ];
       };
 
       # Ensure dirs exist with the right owner (also fixes previously
