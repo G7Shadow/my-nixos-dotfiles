@@ -1,11 +1,11 @@
 {
-  # TODO (before install): set the real disk/by-id for Beta.
+  # Beta install disk (Dell Latitude E5450, 500GB HDD).
   # Simple server layout: GPT + ESP + ext4 root (no impermanence/tmpfs root).
   flake.diskoConfigurations.diskoBeta = {
     disko.devices = {
       disk.main = {
         type = "disk";
-        device = "/dev/disk/by-id/REPLACE_WITH_BETA_DISK";
+        device = "/dev/disk/by-id/ata-ST500LM021-1KJ152_W624MFNM";
         content = {
           type = "gpt";
           partitions = {

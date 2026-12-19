@@ -4,12 +4,11 @@
   ...
 }:
 {
-  # Disabled for now: scaffold kept for later install.
-  # flake.nixosConfigurations.Beta = inputs.nixpkgs.lib.nixosSystem {
-  #   modules = [
-  #     self.modules.nixos.hostBeta
-  #   ];
-  # };
+  flake.nixosConfigurations.Beta = inputs.nixpkgs.lib.nixosSystem {
+    modules = [
+      self.modules.nixos.hostBeta
+    ];
+  };
 
   flake.modules.nixos.hostBeta =
     { pkgs, ... }:

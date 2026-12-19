@@ -59,6 +59,9 @@
 
         # So SSH sessions from Kitty don't fail with "unknown terminal type".
         kitty.terminfo
+
+        # nvim-treesitter (main) compiles parsers at runtime.
+        gcc
       ];
 
       programs.nix-ld = {
