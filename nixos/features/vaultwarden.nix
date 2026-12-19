@@ -103,6 +103,13 @@
           # tens of MB normally).
           "--pids-limit=200"
           "--memory=512m"
+
+          # Healthcheck for Beszel/Podman status.
+          "--health-cmd=/healthcheck.sh"
+          "--health-interval=30s"
+          "--health-timeout=10s"
+          "--health-retries=3"
+          "--health-start-period=30s"
         ];
       };
 

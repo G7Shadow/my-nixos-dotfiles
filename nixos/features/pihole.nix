@@ -61,6 +61,11 @@
         extraOptions = [
           "--hostname=Beta"
           "--no-hosts"
+          "--health-cmd=dig +short +norecurse +retry=0 @127.0.0.1 pi.hole || exit 1"
+          "--health-interval=30s"
+          "--health-timeout=10s"
+          "--health-retries=3"
+          "--health-start-period=30s"
         ];
       };
 

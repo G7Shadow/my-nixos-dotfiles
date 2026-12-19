@@ -33,6 +33,13 @@
           networks = [ network ];
           podman.user = user;
           autoStart = true;
+          extraOptions = [
+            "--health-cmd=pg_isready -U nextcloud -d nextcloud || exit 1"
+            "--health-interval=30s"
+            "--health-timeout=10s"
+            "--health-retries=5"
+            "--health-start-period=30s"
+          ];
         };
 
         nextcloud = {
@@ -64,6 +71,13 @@
 
           # Start after PostgreSQL; the image also retries the first install.
           dependsOn = [ "nextcloud-db" ];
+          extraOptions = [
+            "--health-cmd=curl -fsS http://127.0.0.1/status.php || exit 1"
+            "--health-interval=30s"
+            "--health-timeout=10s"
+            "--health-retries=5"
+            "--health-start-period=60s"
+          ];
         };
       };
 
