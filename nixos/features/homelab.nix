@@ -36,6 +36,7 @@
     # for plain HTTP, so old links keep working, plus its service name.
     preferences.caddy.aliases = [
       "192.168.100.194"
+      "100.93.211.115"
       "nextcloud.omega"
     ];
 
