@@ -1,7 +1,7 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
-  # TODO: replace with Beta's real hardware config (generated on the machine),
-  # but keep it as a flake-parts module (flake.modules.nixos.hostBeta-hardware).
+  # Dell Latitude E5450: Intel i5 (Haswell), Intel iGPU, Intel Wi-Fi, SATA HDD.
+  # Headless server, so no desktop/GPU stack is enabled here.
   flake.modules.nixos.hostBeta-hardware =
     { modulesPath, ... }:
     {
@@ -9,11 +9,20 @@
         (modulesPath + "/installer/scan/not-detected.nix")
       ];
 
-      # TODO: set for Beta's actual hardware.
-      boot.initrd.availableKernelModules = [ ];
+      boot.initrd.availableKernelModules = [
+        "ahci"
+        "sd_mod"
+        "usb_storage"
+        "xhci_pci"
+      ];
       boot.initrd.kernelModules = [ ];
-      boot.kernelModules = [ ];
+      boot.kernelModules = [
+        "i915"
+        "iwlwifi"
+      ];
       boot.extraModulePackages = [ ];
+
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
       networking.useDHCP = lib.mkDefault true;
 
