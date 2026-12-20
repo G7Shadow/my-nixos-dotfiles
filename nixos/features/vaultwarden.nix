@@ -48,7 +48,7 @@
 
           # What clients are configured with; also the base of the links the
           # web vault generates. Change this together with the Caddy site.
-          DOMAIN = "https://vaultwarden.beta";
+          DOMAIN = "https://vaultwarden.omega";
 
           # Single-user instance: nobody can register from the login page or
           # be invited. To create an account without SMTP, set this to "true"

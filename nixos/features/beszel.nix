@@ -79,7 +79,7 @@
       ];
 
       # Behind Caddy like the other web services (HTTPS by name).
-      preferences.caddy.sites."dashboard.beta" = {
+      preferences.caddy.sites."dashboard.omega" = {
         upstream = "127.0.0.1:${toString hubPort}";
       };
     };

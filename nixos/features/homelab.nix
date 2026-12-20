@@ -43,14 +43,14 @@
     preferences.caddy.aliases = [
       "192.168.100.193"
       "100.93.83.93"
-      "nextcloud.beta"
+      "nextcloud.omega"
     ];
 
     # Every service is reachable under its own name. These names need local DNS
     # records in Pi-hole pointing at Beta (192.168.100.193 / 100.93.83.93).
     preferences.caddy.sites = {
       # Pi-hole's UI lives under /admin/, so send the bare name there.
-      "pihole.beta" = {
+      "pihole.omega" = {
         upstream = "127.0.0.1:8080";
         rootRedirect = "/admin/";
       };
@@ -62,7 +62,7 @@
       # 2FA-connector page so the browser extension can embed it. Overriding
       # those from the proxy breaks that flow, which the admin diagnostics
       # page checks for (see "HTTP Response Checks").
-      "vaultwarden.beta" = {
+      "vaultwarden.omega" = {
         upstream = "127.0.0.1:8222";
         extraConfig = ''
           header {

@@ -63,7 +63,7 @@
             # applies to a fresh install.
             NEXTCLOUD_ADMIN_USER = user;
             # Beta is the homelab host; keep localhost for local checks.
-            NEXTCLOUD_TRUSTED_DOMAINS = "192.168.100.193 100.93.83.93 beta nextcloud.beta localhost";
+            NEXTCLOUD_TRUSTED_DOMAINS = "192.168.100.193 100.93.83.93 beta nextcloud.omega localhost";
           };
           environmentFiles = [ config.sops.secrets."nextcloud-env".path ];
           networks = [ network ];
