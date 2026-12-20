@@ -78,7 +78,7 @@
 
       # Default: local agent reports to local hub.
       preferences.beszel.agent.hubUrl = lib.mkDefault "http://127.0.0.1:${toString hubPort}";
-      preferences.beszel.agent.key = lib.mkDefault "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIa+QZN2dA4s1k5BlXDiT8WbDMWJ8QzY/zqZd0Ww9uz6";
+      preferences.beszel.agent.key = lib.mkDefault "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCjNz4j9hJFjxKa/8kHrnlimdKw4s/2SZdj59iw5QXP";
 
       users.users.beszel-hub = {
         isSystemUser = true;
