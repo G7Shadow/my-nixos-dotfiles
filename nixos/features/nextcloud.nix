@@ -62,7 +62,8 @@
             # Later changes need `occ config:system:set`; this list only
             # applies to a fresh install.
             NEXTCLOUD_ADMIN_USER = user;
-            NEXTCLOUD_TRUSTED_DOMAINS = "192.168.100.194 100.65.175.24 omega localhost";
+            # Beta is the homelab host; keep localhost for local checks.
+            NEXTCLOUD_TRUSTED_DOMAINS = "192.168.100.193 100.93.83.93 beta nextcloud.beta localhost";
           };
           environmentFiles = [ config.sops.secrets."nextcloud-env".path ];
           networks = [ network ];

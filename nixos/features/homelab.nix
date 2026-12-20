@@ -38,19 +38,19 @@
       self.modules.nixos.beszel
     ];
 
-    # Serve the Caddy HTTPS site (Nextcloud) under the addresses already used
-    # for plain HTTP, so old links keep working, plus its service name.
+    # Serve the Caddy HTTPS site (Nextcloud) under Beta's addresses, plus its
+    # service name. Beta is the always-on homelab host.
     preferences.caddy.aliases = [
-      "192.168.100.194"
-      "100.93.211.115"
-      "nextcloud.omega"
+      "192.168.100.193"
+      "100.93.83.93"
+      "nextcloud.beta"
     ];
 
     # Every service is reachable under its own name. These names need local DNS
-    # records in Pi-hole pointing at 192.168.100.194 (dns.hosts in Pi-hole).
+    # records in Pi-hole pointing at Beta (192.168.100.193 / 100.93.83.93).
     preferences.caddy.sites = {
       # Pi-hole's UI lives under /admin/, so send the bare name there.
-      "pihole.omega" = {
+      "pihole.beta" = {
         upstream = "127.0.0.1:8080";
         rootRedirect = "/admin/";
       };
@@ -62,7 +62,7 @@
       # 2FA-connector page so the browser extension can embed it. Overriding
       # those from the proxy breaks that flow, which the admin diagnostics
       # page checks for (see "HTTP Response Checks").
-      "vaultwarden.omega" = {
+      "vaultwarden.beta" = {
         upstream = "127.0.0.1:8222";
         extraConfig = ''
           header {

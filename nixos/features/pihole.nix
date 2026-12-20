@@ -55,7 +55,7 @@
         # Pi-hole answers HOSTNAME/HOSTNAMEFQDN queries with the machine's
         # hostname, which inside a container defaults to the container ID.
         # Do not copy the host's /etc/hosts in either: it maps the host
-        # hostname to 127.0.0.2, so Pi-hole would answer `omega` with a
+        # hostname to 127.0.0.2, so Pi-hole would answer the host name with a
         # loopback address for every LAN client. Local names come from
         # Pi-hole's own DNS records instead.
         extraOptions = [
