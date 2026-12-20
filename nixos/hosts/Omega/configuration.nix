@@ -75,8 +75,7 @@
       # Report Omega stats to Beszel hub running on Beta.
       preferences.beszel.agent = {
         hubUrl = "http://100.93.83.93:8090";
-        # Set this to Omega's key from the Beszel UI after adding the system.
-        key = "";
+        key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCjNz4j9hJFjxKa/8kHrnlimdKw4s/2SZdj59iw5QXP";
       };
 
       hardware.bluetooth.enable = true;
