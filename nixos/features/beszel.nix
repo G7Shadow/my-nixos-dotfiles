@@ -24,7 +24,7 @@
         services.beszel.agent = {
           enable = true;
           environment = {
-            LISTEN = "127.0.0.1:45876";
+            LISTEN = "0.0.0.0:45876";
             HUB_URL = config.preferences.beszel.agent.hubUrl;
             KEY = config.preferences.beszel.agent.key;
             # Monitor the user's rootless Podman containers (socket is jeremyl uid 1000).
