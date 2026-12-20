@@ -102,6 +102,9 @@
         };
       };
 
+      # Trust Beta's Caddy internal CA for *.omega services.
+      security.pki.certificateFiles = [ ../../../secrets/caddy-beta-root.crt ];
+
       services = {
         xserver.enable = true;
         flatpak.enable = true;
