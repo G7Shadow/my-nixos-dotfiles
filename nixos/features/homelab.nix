@@ -1,24 +1,9 @@
 { self, ... }: {
-  # Everything the homelab runs, in one place: the container runtime, the
-  # services behind it, and the LAN/tailnet wiring that ties them together.
-  #
-  # Host `configuration.nix` files only import this module; anything that is
-  # not host hardware/boot/desktop policy belongs here or in the per-service
-  # modules under nixos/features/.
-  flake.modules.nixos.homelab = {
-    # The service modules are listed here rather than in podman.nix, so this
-    # is the single place that shows what the homelab is made of.
-    imports = [
-      self.modules.nixos.podman
-      self.modules.nixos.caddy
-      self.modules.nixos.pihole
-      self.modules.nixos.nextcloud
-      self.modules.nixos.vaultwarden
-      self.modules.nixos.beszel
-    ];
-
-    # Trust the NetBird WireGuard interface so mesh peers reach the services
-    # directly (Caddy on 443) without opening ports on the LAN interface.
+  # NetBird mesh connectivity, split out so headless hosts can join the
+  # tailnet without also running Omega's container stack.
+  flake.modules.nixos.netbird = { ... }: {
+    # Trust the NetBird WireGuard interface so mesh peers reach local services
+    # directly without opening ports on the LAN interface.
     networking.firewall.trustedInterfaces = [ "wt0" ];
 
     services.netbird = {
@@ -29,8 +14,29 @@
       useRoutingFeatures = "both";
     };
 
-    # Keep the NetBird identity/keys across the tmpfs-root reboot.
+    # Keep the NetBird identity/keys across tmpfs-root reboots on Omega.
+    # On ext4 hosts (Beta) this option is present but unused.
     persistance.directories = [ "/var/lib/netbird" ];
+  };
+
+  # Everything the homelab runs, in one place: the container runtime, the
+  # services behind it, and the LAN/tailnet wiring that ties them together.
+  #
+  # Host `configuration.nix` files only import this module; anything that is
+  # not host hardware/boot/desktop policy belongs here or in the per-service
+  # modules under nixos/features/.
+  flake.modules.nixos.homelab = {
+    # The service modules are listed here rather than in podman.nix, so this
+    # is the single place that shows what the homelab is made of.
+    imports = [
+      self.modules.nixos.netbird
+      self.modules.nixos.podman
+      self.modules.nixos.caddy
+      self.modules.nixos.pihole
+      self.modules.nixos.nextcloud
+      self.modules.nixos.vaultwarden
+      self.modules.nixos.beszel
+    ];
 
     # Serve the Caddy HTTPS site (Nextcloud) under the addresses already used
     # for plain HTTP, so old links keep working, plus its service name.
@@ -51,7 +57,7 @@
       # Vaultwarden binds to loopback only; this is the sole way in.
       #
       # Only HSTS and Permissions-Policy are added here. The app already sends
-      # its own CSP, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options and
+      # its own CSP, X-Frame-Options, X-Content-Type-Options and
       # Referrer-Policy, and it deliberately omits X-Frame-Options on the
       # 2FA-connector page so the browser extension can embed it. Overriding
       # those from the proxy breaks that flow, which the admin diagnostics

@@ -11,13 +11,14 @@
   };
 
   flake.modules.nixos.hostBeta =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       imports = [
         self.modules.nixos.base
         self.modules.nixos.general
         self.modules.nixos.ssh
         self.modules.nixos.homelab
+        self.modules.nixos.powersave
         self.modules.nixos.hostBeta-hardware
 
         inputs.disko.nixosModules.disko
@@ -29,6 +30,23 @@
         loader.systemd-boot.configurationLimit = 5;
         loader.efi.canTouchEfiVariables = true;
       };
+
+      # Beta is an always-on headless server: closing the lid must not suspend
+      # the containers. Critical battery still shuts down cleanly via upower.
+      services.logind.settings.Login = {
+        HandleLidSwitch = lib.mkForce "ignore";
+        HandleLidSwitchExternalPower = lib.mkForce "ignore";
+        HandleLidSwitchDocked = lib.mkForce "ignore";
+        IdleAction = lib.mkForce "ignore";
+      };
+
+      # Beta uses a normal ext4 root (no impermanence), so make sure the
+      # container setup units can write under jeremyl's home.
+      # Pi-hole bind-mount ownership is handled by pihole-fix-ownership.service
+      # (it must end up as the container's mapped pihole uid, not jeremyl).
+      systemd.tmpfiles.rules = [
+        "d /home/jeremyl 0755 jeremyl users -"
+      ];
 
       networking = {
         hostName = "Beta";

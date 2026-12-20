@@ -27,7 +27,8 @@
         self.modules.nixos.quadra
         self.modules.nixos.quickshell
         self.modules.nixos.powersave
-        self.modules.nixos.homelab
+        # Beta is the always-on homelab host. Omega keeps NetBird for access.
+        self.modules.nixos.netbird
         self.modules.nixos.ssh
         self.modules.nixos.hostOmega-hardware
         self.modules.nixos.impermanence
