@@ -43,6 +43,13 @@
           # Tailnet clients come from 100.64.0.0/10, which Pi-hole does not
           # treat as "local" by default.
           FTLCONF_dns_listeningMode = "all";
+
+          # Explicit upstreams so first-boot gravity update can resolve names.
+          FTLCONF_dns_upstreams = "1.1.1.1;1.0.0.1";
+
+          # Local service names. Kept declarative so Pi-hole UI/manual edits
+          # aren't required after reinstall.
+          FTLCONF_dns_hosts = "192.168.100.193 dashboard.omega;192.168.100.193 pihole.omega;192.168.100.193 vaultwarden.omega;192.168.100.193 nextcloud.omega";
         };
 
         # Contains FTLCONF_webserver_api_password=..., decrypted by sops-nix

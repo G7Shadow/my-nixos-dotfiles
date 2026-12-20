@@ -29,7 +29,6 @@
         self.modules.nixos.powersave
         # Beta is the always-on homelab host. Omega keeps NetBird for access.
         self.modules.nixos.netbird
-        self.modules.nixos.beszel-agent
         self.modules.nixos.ssh
         self.modules.nixos.hostOmega-hardware
         self.modules.nixos.impermanence
@@ -72,11 +71,7 @@
         ];
       };
 
-      # Report Omega stats to Beszel hub running on Beta.
-      preferences.beszel.agent = {
-        hubUrl = "http://100.93.83.93:8090";
-        key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCjNz4j9hJFjxKa/8kHrnlimdKw4s/2SZdj59iw5QXP";
-      };
+
 
       hardware.bluetooth.enable = true;
 

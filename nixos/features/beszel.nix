@@ -18,6 +18,11 @@
           default = "";
           description = "Public key from the Beszel hub for this system.";
         };
+        dockerHost = lib.mkOption {
+          type = lib.types.str;
+          default = "unix:///run/user/1000/podman/podman.sock";
+          description = "Docker/Podman socket for container metrics. Set empty to disable.";
+        };
       };
 
       config = {
@@ -27,8 +32,9 @@
             LISTEN = "0.0.0.0:45876";
             HUB_URL = config.preferences.beszel.agent.hubUrl;
             KEY = config.preferences.beszel.agent.key;
-            # Monitor the user's rootless Podman containers (socket is jeremyl uid 1000).
-            DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
+          } // lib.optionalAttrs (config.preferences.beszel.agent.dockerHost != "") {
+            # Monitor rootless Podman containers (socket is jeremyl uid 1000).
+            DOCKER_HOST = config.preferences.beszel.agent.dockerHost;
           };
         };
 
