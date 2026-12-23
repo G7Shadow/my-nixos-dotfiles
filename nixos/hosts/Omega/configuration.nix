@@ -71,7 +71,8 @@
         ];
       };
 
-
+      # Omega has a tmpfs root; keep the NetBird peer identity across reboots.
+      persistance.directories = [ "/var/lib/netbird" ];
 
       hardware.bluetooth.enable = true;
 

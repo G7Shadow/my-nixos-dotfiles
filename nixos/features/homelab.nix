@@ -9,22 +9,11 @@
     services.netbird = {
       enable = true;
 
-      # Enable routing features (loose reverse-path filtering + IP forwarding)
-      # so this node can be used as a NetBird routing peer if needed later.
-      useRoutingFeatures = "both";
+      # NetBird is only the private mesh. Keep system DNS (Digicel router on
+      # Omega, Pi-hole on Beta) in charge; no embedded DNS resolver and no
+      # interactive `netbird up` at boot.
+      clients.default.config.DisableDNS = true;
     };
-
-    # NetBird's embedded DNS resolver can bind :53 and conflict with local DNS
-    # (Pi-hole on Beta, router DNS on Omega). Enforce DNS-off declaratively via
-    # the client config override instead of running `netbird up` at boot, which
-    # can block boot waiting for interactive SSO login.
-    services.netbird.clients.default.config = {
-      DisableDNS = true;
-    };
-
-    # Keep the NetBird identity/keys across tmpfs-root reboots on Omega.
-    # On ext4 hosts (Beta) this option is present but unused.
-    persistance.directories = [ "/var/lib/netbird" ];
   };
 
   # Everything the homelab runs, in one place: the container runtime, the
