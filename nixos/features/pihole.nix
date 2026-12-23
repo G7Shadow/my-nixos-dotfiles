@@ -68,6 +68,11 @@
         extraOptions = [
           "--hostname=Beta"
           "--no-hosts"
+          # Bootstrap: podman's DNS forwards to the host resolver, which is
+          # Pi-hole itself on this host, so first-run gravity resolution would
+          # be circular. Use external resolvers for the container's own lookups.
+          "--dns=1.1.1.1"
+          "--dns=1.0.0.1"
           "--health-cmd=dig +short +norecurse +retry=0 @127.0.0.1 pi.hole || exit 1"
           "--health-interval=30s"
           "--health-timeout=10s"

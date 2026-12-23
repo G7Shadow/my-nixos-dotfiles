@@ -1,7 +1,7 @@
 { self, ... }: {
   # NetBird mesh connectivity, split out so headless hosts can join the
   # tailnet without also running Omega's container stack.
-  flake.modules.nixos.netbird = { config, pkgs, ... }: {
+  flake.modules.nixos.netbird = { ... }: {
     # Trust the NetBird WireGuard interface so mesh peers reach local services
     # directly without opening ports on the LAN interface.
     networking.firewall.trustedInterfaces = [ "wt0" ];
@@ -14,21 +14,12 @@
       useRoutingFeatures = "both";
     };
 
-    # NetBird's embedded DNS resolver can bind :53 and conflict with Pi-hole.
-    # This persists the disable-dns setting in NetBird config.
-    systemd.services.netbird-disable-dns = {
-      description = "Disable NetBird embedded DNS (Pi-hole owns port 53)";
-      after = [ "netbird.service" ];
-      wantedBy = [ "multi-user.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-      script = ''
-        # Wait briefly for the daemon to be ready, then persist DNS-off.
-        sleep 2
-        ${config.services.netbird.package}/bin/netbird up --disable-dns || true
-      '';
+    # NetBird's embedded DNS resolver can bind :53 and conflict with local DNS
+    # (Pi-hole on Beta, router DNS on Omega). Enforce DNS-off declaratively via
+    # the client config override instead of running `netbird up` at boot, which
+    # can block boot waiting for interactive SSO login.
+    services.netbird.clients.default.config = {
+      DisableDNS = true;
     };
 
     # Keep the NetBird identity/keys across tmpfs-root reboots on Omega.

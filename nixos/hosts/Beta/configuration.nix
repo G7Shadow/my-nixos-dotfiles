@@ -59,6 +59,23 @@
       # Headless server: reachable over SSH/NetBird, no desktop session.
       services.openssh.enable = true;
 
+      # Allow the n8n SSH user to restart only the homelab container units
+      # without an interactive password prompt.
+      security.sudo.extraRules = [
+        {
+          users = [ "jeremyl" ];
+          commands = map (service: {
+            command = "/run/current-system/sw/bin/systemctl restart ${service}";
+            options = [ "NOPASSWD" ];
+          }) [
+            "podman-pihole.service"
+            "podman-nextcloud-db.service"
+            "podman-nextcloud.service"
+            "podman-vaultwarden.service"
+          ];
+        }
+      ];
+
       nix.gc = {
         automatic = true;
         dates = "weekly";

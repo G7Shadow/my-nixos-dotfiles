@@ -131,8 +131,15 @@
 
           # Use the NixOS wrapper, not pkgs.podman: it puts newuidmap/newgidmap
           # from /run/wrappers/bin on PATH, which rootless podman needs.
+          #
+          # Explicit forwarders are required: aardvark-dns resolves container
+          # names on this network but forwards external queries to the host's
+          # resolver, which may be a loopback address it cannot reach from the
+          # network namespace. Without these, apps.nextcloud.com is unresolved
+          # inside the container and the app store fails to load.
           ${podman}/bin/podman network exists ${network} ||
-            ${podman}/bin/podman network create ${network}
+            ${podman}/bin/podman network create \
+              --dns 1.1.1.1 --dns 1.0.0.1 ${network}
         '';
       };
 
