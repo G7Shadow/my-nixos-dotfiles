@@ -50,6 +50,9 @@
           DynamicUser = lib.mkForce false;
           User = "beszel-agent";
           Group = "beszel-agent";
+          # ICMP network monitors probe with raw sockets; the agent runs
+          # unprivileged, so grant just CAP_NET_RAW.
+          AmbientCapabilities = [ "CAP_NET_RAW" ];
           # Allow traversal to jeremyl's rootless podman socket (/run/user/1000 is 0700).
           ExecStartPre = lib.mkAfter [
             "+${pkgs.writeShellScript "beszel-agent-podman-acl" ''

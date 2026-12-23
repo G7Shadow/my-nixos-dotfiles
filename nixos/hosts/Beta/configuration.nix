@@ -53,6 +53,10 @@
         networkmanager.enable = true;
       };
 
+      # Beta is the NetBird routing peer for the Home LAN Network (Networks /
+      # resources in the simplified NetBird architecture).
+      services.netbird.useRoutingFeatures = "server";
+
       time.timeZone = "America/Jamaica";
       i18n.defaultLocale = "en_US.UTF-8";
 
