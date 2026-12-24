@@ -68,6 +68,7 @@
           "pihole.omega"
           "vaultwarden.omega"
           "nextcloud.omega"
+          "syncthing.omega"
         ];
       };
 

@@ -33,6 +33,7 @@
       self.modules.nixos.nextcloud
       self.modules.nixos.vaultwarden
       self.modules.nixos.beszel
+      self.modules.nixos.syncthing
     ];
 
     # Serve the Caddy HTTPS site (Nextcloud) under Beta's addresses, plus its

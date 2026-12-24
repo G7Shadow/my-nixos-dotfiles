@@ -49,7 +49,7 @@
 
           # Local service names. Kept declarative so Pi-hole UI/manual edits
           # aren't required after reinstall.
-          FTLCONF_dns_hosts = "192.168.100.193 dashboard.omega;192.168.100.193 pihole.omega;192.168.100.193 vaultwarden.omega;192.168.100.193 nextcloud.omega";
+          FTLCONF_dns_hosts = "192.168.100.193 dashboard.omega;192.168.100.193 pihole.omega;192.168.100.193 vaultwarden.omega;192.168.100.193 nextcloud.omega;192.168.100.193 syncthing.omega";
         };
 
         # Contains FTLCONF_webserver_api_password=..., decrypted by sops-nix
