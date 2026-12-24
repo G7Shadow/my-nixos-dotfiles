@@ -1,5 +1,6 @@
 { ... }: {
-  # Syncthing on Beta (headless). Folders/devices are managed in the web GUI.
+  # Syncthing on Omega and Beta. Devices/folders are paired in the web GUI;
+  # both hosts use the same config/data layout so a folder can be shared 1:1.
   flake.modules.nixos.syncthing =
     { config, ... }:
     let
@@ -15,12 +16,9 @@
         configDir = "${home}/.config/syncthing";
         openDefaultPorts = true;
 
-        # GUI bound to localhost; Caddy serves it over HTTPS.
+        # GUI bound to localhost; on Beta Caddy serves it at https://syncthing.omega,
+        # on Omega open http://127.0.0.1:8384 directly.
         settings.gui.address = "127.0.0.1:8384";
-      };
-
-      preferences.caddy.sites."syncthing.omega" = {
-        upstream = "127.0.0.1:8384";
       };
     };
 }

@@ -52,6 +52,9 @@
         upstream = "127.0.0.1:8080";
         rootRedirect = "/admin/";
       };
+      "syncthing.omega" = {
+        upstream = "127.0.0.1:8384";
+      };
       # Vaultwarden binds to loopback only; this is the sole way in.
       #
       # Only HSTS and Permissions-Policy are added here. The app already sends
