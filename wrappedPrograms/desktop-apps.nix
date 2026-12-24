@@ -1,9 +1,10 @@
-{ moduleWithSystem, ... }:
-{
+{moduleWithSystem, ...}: {
   flake.modules.nixos.desktop-apps = moduleWithSystem (
-    { inputs', ... }:
-    { pkgs, config, ... }:
-    let
+    {inputs', ...}: {
+      pkgs,
+      config,
+      ...
+    }: let
       user = config.preferences.user.name;
       thunarWithPlugins = pkgs.thunar.override {
         thunarPlugins = [
@@ -19,21 +20,20 @@
       # wrapper once the flake's nixpkgs includes that fix.
       localsendWithZlib = pkgs.symlinkJoin {
         name = "localsend-${pkgs.localsend.version}";
-        paths = [ pkgs.localsend ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
+        paths = [pkgs.localsend];
+        nativeBuildInputs = [pkgs.makeWrapper];
         postBuild = ''
           wrapProgram $out/bin/localsend_app \
-            --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.zlib ]}
+            --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [pkgs.zlib]}
         '';
       };
-    in
-    {
+    in {
       # LocalSend listens on 53317/tcp+udp. The NixOS firewall is enabled and
       # drops those ports by default, so peers that discover this machine can
       # never open the transfer connection (their side reports
       # "tcp connect error: deadline has elapsed").
-      networking.firewall.allowedTCPPorts = [ 53317 ];
-      networking.firewall.allowedUDPPorts = [ 53317 ];
+      networking.firewall.allowedTCPPorts = [53317];
+      networking.firewall.allowedUDPPorts = [53317];
 
       services.gvfs.enable = true;
 
@@ -50,7 +50,7 @@
       hjem.users."${user}" = {
         packages = with pkgs; [
           brave
-          (vesktop.override { withSystemVencord = true; })
+          (vesktop.override {withSystemVencord = true;})
           spotify
           vscodium
           obsidian
@@ -79,7 +79,7 @@
               BusName = "org.freedesktop.thumbnails.Thumbnailer1";
               ExecStart = "${pkgs.tumbler}/lib/tumbler-1/tumblerd";
             };
-            wantedBy = [ "graphical-session.target" ];
+            wantedBy = ["graphical-session.target"];
           };
         };
       };

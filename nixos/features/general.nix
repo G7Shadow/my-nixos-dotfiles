@@ -39,6 +39,11 @@
         "nix-command"
         "flakes"
       ];
+
+      # Make `<nixpkgs>` resolve straight to the flake's locked nixpkgs source
+      # (nixd's default `import <nixpkgs> { }` uses this for package/option
+      # completion, and matches what the system actually builds with).
+      nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
       nixpkgs.config.allowUnfree = true;
       environment.systemPackages = with pkgs; [
         self'.packages.environment
