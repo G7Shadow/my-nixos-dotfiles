@@ -64,14 +64,25 @@
         networkmanager.enable = true;
         modemmanager.enable = false;
 
-        # Beta runs the homelab; resolve its service names over NetBird.
-        hosts."100.93.83.93" = [
-          "dashboard.omega"
-          "pihole.omega"
-          "vaultwarden.omega"
-          "nextcloud.omega"
-          "syncthing.omega"
-        ];
+        # Beta runs the homelab. Resolve its service names over both NetBird
+        # (remote/hotspot) and the home LAN, so a dropped NetBird peer does not
+        # make every *.omega site unreachable while Omega is on home WiFi.
+        hosts = {
+          "100.93.83.93" = [
+            "dashboard.omega"
+            "pihole.omega"
+            "vaultwarden.omega"
+            "nextcloud.omega"
+            "syncthing.omega"
+          ];
+          "192.168.100.193" = [
+            "dashboard.omega"
+            "pihole.omega"
+            "vaultwarden.omega"
+            "nextcloud.omega"
+            "syncthing.omega"
+          ];
+        };
       };
 
       # Omega has a tmpfs root; keep the NetBird peer identity across reboots.
