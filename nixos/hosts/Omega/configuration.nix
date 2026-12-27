@@ -74,6 +74,7 @@
             "vaultwarden.omega"
             "nextcloud.omega"
             "syncthing.omega"
+            "homepage.omega"
           ];
           "192.168.100.193" = [
             "dashboard.omega"
@@ -81,6 +82,7 @@
             "vaultwarden.omega"
             "nextcloud.omega"
             "syncthing.omega"
+            "homepage.omega"
           ];
         };
       };
