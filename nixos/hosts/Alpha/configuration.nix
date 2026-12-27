@@ -22,11 +22,12 @@
 
         self.modules.nixos.general
         self.modules.nixos.desktop
-        self.modules.nixos.quickshell
+        self.modules.nixos.noctalia
         self.modules.nixos.pipewire
         self.modules.nixos.powersave
         self.modules.nixos.gaming
         self.modules.nixos.quadra
+        self.modules.nixos.herdr
         self.modules.nixos.hostAlpha-hardware
       ];
 
