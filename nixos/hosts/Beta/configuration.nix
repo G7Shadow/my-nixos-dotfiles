@@ -78,6 +78,7 @@
             "podman-nextcloud-db.service"
             "podman-nextcloud.service"
             "podman-vaultwarden.service"
+            "podman-homarr.service"
           ];
       }
     ];

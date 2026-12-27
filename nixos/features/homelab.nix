@@ -32,6 +32,7 @@
       self.modules.nixos.pihole
       self.modules.nixos.nextcloud
       self.modules.nixos.vaultwarden
+      self.modules.nixos.homarr
       self.modules.nixos.beszel
       self.modules.nixos.syncthing
     ];
@@ -54,6 +55,9 @@
       };
       "syncthing.omega" = {
         upstream = "127.0.0.1:8384";
+      };
+      "homarr.omega" = {
+        upstream = "127.0.0.1:7575";
       };
       # Vaultwarden binds to loopback only; this is the sole way in.
       #
