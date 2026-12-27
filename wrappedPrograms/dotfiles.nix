@@ -11,7 +11,7 @@
         nvim = "nvim";
         kitty = "kitty";
         matugen = "matugen";
-        tmux = "tmux";
+        herdr = "herdr";
         uwsm = "uwsm";
         wallust = "wallust";
         colorschemes = "colorschemes";

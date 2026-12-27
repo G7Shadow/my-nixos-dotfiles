@@ -1,0 +1,10 @@
+# Herdr TUI config (managed by my-nixos-dotfiles).
+# Herdr is a persistent terminal multiplexer: close/reattach and agents keep
+# running. Use `herdr` to attach/launch the default session.
+# Docs: https://herdr.dev/tui/docs/
+
+onboarding = false
+
+[ui]
+# Distinguish blocked/working/done/idle/unknown by shape as well as color.
+status_indicators = "symbols"

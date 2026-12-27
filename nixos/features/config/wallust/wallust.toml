@@ -17,7 +17,6 @@ foot       = { template = 'foot.ini',    target = '~/.config/foot/colors/custom/
 # discord via Vesktop QuickCSS (settings/quickCss.css): Vesktop fs.watch's that
 # file and re-injects live, so theme switches apply to Discord instantly.
 discord    = { template = 'discord.css', target = '~/.config/vesktop/settings/quickCss.css' }
-tmux       = { template = 'tmux.conf',  target = '~/.config/tmux/generated.conf' }
 
 [hooks]
 # NOTE: wallust runs [hooks] only on `wallust run` (image), NOT on `cs`/`theme`.

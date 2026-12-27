@@ -64,11 +64,9 @@
 
         # wrapped programs
         self'.packages.git
-        herdr
         self'.packages.nh
         self'.packages.neovim
         self'.packages.opencode
-        self'.packages.tmux
       ];
       env = {
         EDITOR = lib.getExe self'.packages.neovim;

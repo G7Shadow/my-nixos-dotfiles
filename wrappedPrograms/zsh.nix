@@ -11,8 +11,8 @@
 
       zshAliases = {
         v = "nvim";
-        t = "tmux";
-        ta = "tmux attach || tmux new";
+        # herdr attaches/launches the default persistent session.
+        h = "herdr";
         gs = "git status";
         ga = "git add";
         gc = "git commit";
@@ -54,7 +54,7 @@
         source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
         source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-        if [ -x "${pkgs.nitch}/bin/nitch" ] && [ -z "$TMUX" ]; then
+        if [ -x "${pkgs.nitch}/bin/nitch" ] && [ -z "$TMUX" ] && [ -z "$HERDR_ENV" ]; then
           ${pkgs.nitch}/bin/nitch
         fi
       '';
