@@ -3,7 +3,7 @@
     imports = [
       self.modules.nixos.hyprland
       self.modules.nixos.kitty
-      self.modules.nixos.theming
+      self.modules.nixos.theme
       self.modules.nixos.virtualization
       self.modules.nixos.desktop-packages
       self.modules.nixos.dotfiles

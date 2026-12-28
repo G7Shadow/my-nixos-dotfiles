@@ -131,7 +131,7 @@ if [ -d "$HOME/.themes/$theme_name/gtk-4.0" ]; then
     ln -sfn "$HOME/.themes/$theme_name/gtk-4.0/gtk-dark.css" "$HOME/.config/gtk-4.0/theme-dark.css"
 fi
 [ -f "$csdir/gtk-4.0/gtk.css" ] && ln -sfn "$csdir/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/scheme.css"
-# Import stubs are declared in theming.nix; (re)create them here too so the new
+# Import stubs are declared in gtk.nix; (re)create them here too so the new
 # layout applies immediately, replacing the old gtk.css -> ~/.themes/... symlink.
 for stub in gtk.css gtk-dark.css; do
     target="$HOME/.config/gtk-4.0/$stub"

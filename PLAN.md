@@ -70,7 +70,7 @@
 - Persistence declarations for `.ssh`, `.config/nvim`, `my-nixos-dotfiles`, `.mozilla`, `.cache/wallust`, `.cache/matugen`, etc.
 
 ### `nixos/features/desktop.nix`
-- Meta-module: hyprland + kitty + theming + virtualization + desktop-packages + dotfiles + neovim + vscodium
+- Meta-module: hyprland + kitty + theme (imports gtk) + virtualization + desktop-packages + dotfiles + neovim + vscodium
 
 ### `nixos/features/hyprland.nix`
 - Hyprland compositor, xwayland, polkit, dbus
@@ -87,8 +87,8 @@
 ### `nixos/features/virtualization.nix`
 - libvirtd, qemu, swtpm, virt-manager, spice, looking-glass
 
-### `nixos/features/theming.nix`
-- Cursors, fonts, icons, GTK/Qt, wallust, matugen, waybar, rofi, hyprlock, etc.
+### `nixos/features/theme.nix`
+- Cursors, fonts, Qt, wallust, matugen, etc.; imports `gtk.nix` for GTK font/icons/settings.
 
 ### `nixos/features/kitty.nix`
 - Kitty terminal config module (imported by `desktop`)
