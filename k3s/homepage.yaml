@@ -1,0 +1,76 @@
+# First service moved from Podman to k3s on beta-01.
+# Mirrors the old nixos/features/homepage.nix Podman container (same image,
+# mounts, and env). Applied automatically by k3s via /etc/rancher/k3s/server/manifests.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: homelab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homepage
+  namespace: homelab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: homepage
+  template:
+    metadata:
+      labels:
+        app: homepage
+    spec:
+      # Config/images live on beta-01's disk, so pin to that node.
+      nodeName: beta-01
+      containers:
+        - name: homepage
+          image: ghcr.io/gethomepage/homepage:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: TZ
+              value: America/Jamaica
+            - name: HOMEPAGE_ALLOWED_HOSTS
+              value: homepage.omega,localhost:3000,127.0.0.1:3000,localhost:30000,127.0.0.1:30000
+          envFrom:
+            - secretRef:
+                name: homepage-env
+                optional: true
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+            - name: images
+              mountPath: /app/public/images
+            - name: podman-socket
+              mountPath: /run/user/1000/podman/podman.sock
+              readOnly: true
+      volumes:
+        - name: config
+          hostPath:
+            path: /home/jeremyl/homepage/config
+            type: Directory
+        - name: images
+          hostPath:
+            path: /home/jeremyl/homepage/images
+            type: Directory
+        - name: podman-socket
+          hostPath:
+            path: /run/user/1000/podman/podman.sock
+            type: Socket
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: homepage
+  namespace: homelab
+spec:
+  type: NodePort
+  selector:
+    app: homepage
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30000

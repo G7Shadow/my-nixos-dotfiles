@@ -56,9 +56,6 @@
       "syncthing.omega" = {
         upstream = "127.0.0.1:8384";
       };
-      "homepage.omega" = {
-        upstream = "127.0.0.1:3000";
-      };
       # Vaultwarden binds to loopback only; this is the sole way in.
       #
       # Only HSTS and Permissions-Policy are added here. The app already sends

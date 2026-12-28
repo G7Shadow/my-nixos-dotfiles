@@ -19,6 +19,7 @@
       self.modules.nixos.general
       self.modules.nixos.ssh
       self.modules.nixos.homelab
+      self.modules.nixos.k3s
       self.modules.nixos.powersave
       self.modules.nixos.hostBeta-hardware
 
@@ -58,6 +59,9 @@
     # resources in the simplified NetBird architecture).
     services.netbird.useRoutingFeatures = "server";
 
+    # Trust Beta's Caddy internal CA so local tools/clients verify *.omega.
+    security.pki.certificateFiles = [../../../secrets/caddy-beta-root.crt];
+
     time.timeZone = "America/Jamaica";
     i18n.defaultLocale = "en_US.UTF-8";
 
@@ -78,7 +82,6 @@
             "podman-nextcloud-db.service"
             "podman-nextcloud.service"
             "podman-vaultwarden.service"
-            "podman-homepage.service"
           ];
       }
     ];

@@ -1,57 +1,32 @@
-{ self, ... }: {
-  # Homepage dashboard in rootless Podman, behind Caddy like the other
-  # loopback-only services. Config lives under ~/homepage/config.
+{ ... }: {
+  # Homepage runs as a k3s Deployment on beta-01 (migrated from rootless Podman).
+  # Config/images stay under ~/homepage; Caddy fronts it at https://homepage.omega.
+  # k3s auto-applies manifests dropped in /var/lib/rancher/k3s/server/manifests.
   flake.modules.nixos.homepage =
-    { config, pkgs, ... }:
+    { config, ... }:
     let
       user = config.preferences.user.name;
       home = config.users.users.${user}.home;
-      port = 3000;
-      # Mutable users have no statically known uid at eval time; 1000 is
-      # `config.preferences.user.name` on Beta (same pattern as beszel.nix).
-      podmanRuntimeDir = "/run/user/1000";
-      podmanSocket = "${podmanRuntimeDir}/podman/podman.sock";
     in
     {
-      virtualisation.oci-containers.containers.homepage = {
-        image = "ghcr.io/gethomepage/homepage:latest";
+      environment.etc."rancher/k3s/server/manifests/homepage.yaml".source =
+        ../../k3s/homepage.yaml;
 
-        # Loopback only: Caddy is the single entry point.
-        ports = [ "127.0.0.1:${toString port}:3000/tcp" ];
-
-        volumes = [
-          "${home}/homepage/config:/app/config"
-          # Docker-compatible Podman API for docker integrations/widgets.
-          "${podmanSocket}:${podmanSocket}:ro"
-        ];
-
-        environment = {
-          TZ = config.time.timeZone;
-          HOMEPAGE_ALLOWED_HOSTS = "homepage.omega,localhost:3000,127.0.0.1:3000";
-        };
-
-        podman.user = user;
-        autoStart = true;
-      };
-
-      # Podman does not create missing bind-mount sources.
       systemd.tmpfiles.rules = [
+        "d /var/lib/rancher/k3s/server/manifests 0755 root root -"
+        "L+ /var/lib/rancher/k3s/server/manifests/homepage.yaml - - - - /etc/rancher/k3s/server/manifests/homepage.yaml"
+
         "d ${home}/homepage 0755 ${user} users -"
         "d ${home}/homepage/config 0755 ${user} users -"
+        "d ${home}/homepage/images 0755 ${user} users -"
+        "f ${home}/homepage/.env 0600 ${user} users -"
       ];
 
-      # The rootless Podman socket is activated by the user's systemd manager.
-      systemd.services.podman-homepage = {
-        wants = [ "linger-users.service" ];
-        after = [ "linger-users.service" ];
-        preStart = ''
-          for _ in $(seq 1 30); do
-            [ -S ${podmanRuntimeDir}/podman/podman.sock ] && break
-            ${pkgs.coreutils}/bin/sleep 0.5
-          done
-        '';
+      preferences.caddy.sites."homepage.omega" = {
+        upstream = "127.0.0.1:30000";
       };
 
-      persistance.data.directories = [ "homepage" ];
+      # Ensure the manifest symlink exists before k3s starts scanning.
+      systemd.services.k3s.after = [ "systemd-tmpfiles-setup.service" ];
     };
 }

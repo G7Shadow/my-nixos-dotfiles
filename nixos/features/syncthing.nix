@@ -28,7 +28,11 @@
 
         # GUI bound to localhost; on Beta Caddy serves it at https://syncthing.omega,
         # on Omega open http://127.0.0.1:8384 directly.
-        settings.gui.address = "127.0.0.1:8384";
+        settings.gui = {
+          address = "127.0.0.1:8384";
+          # Caddy terminates TLS and forwards Host: syncthing.omega.
+          insecureSkipHostcheck = true;
+        };
 
         settings.devices =
           lib.optionalAttrs isBeta { omega = { id = omegaId; }; }

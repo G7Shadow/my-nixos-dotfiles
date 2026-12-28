@@ -90,5 +90,17 @@
       # otherwise the root certificate changes on every boot (tmpfs root) and
       # every device would have to trust a new one.
       config.persistance.directories = [ "/var/lib/caddy" ];
+
+      # Plain-HTTP download of Beta's internal CA root so phones/browsers can
+      # install it before they trust any *.omega HTTPS site.
+      config.environment.etc."caddy-ca/caddy-local-root.crt".source =
+        ../../secrets/caddy-beta-root.crt;
+
+      config.services.caddy.extraConfig = ''
+        http://192.168.100.193:80 {
+          root * /etc/caddy-ca
+          file_server
+        }
+      '';
     };
 }

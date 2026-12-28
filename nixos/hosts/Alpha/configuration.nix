@@ -69,6 +69,9 @@
 
       hardware.bluetooth.enable = true;
 
+      # Trust Beta's Caddy internal CA for *.omega services.
+      security.pki.certificateFiles = [ ../../../secrets/caddy-beta-root.crt ];
+
       services = {
         flatpak.enable = true;
         fwupd.enable = true;
