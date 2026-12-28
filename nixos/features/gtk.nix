@@ -76,24 +76,31 @@
 
       # xsettingsd.conf is also written at runtime by theme-apply.sh (Net/ThemeName)
       # and nwg-look, so patch only the font/icon lines instead of owning the file.
+      # Activation has a minimal PATH (no awk), so this uses bash builtins only.
       system.activationScripts.gtkXsettings = {
         text = ''
           xsconf="${xsconf}"
           if [ -f "$xsconf" ]; then
-            tmp="$(mktemp)"
-            awk -v font="${font}" -v icons="${icons}" '
-              /^Gtk\/FontName / { print "Gtk/FontName \"" font "\""; seen_font=1; next }
-              /^Net\/IconThemeName / { print "Net/IconThemeName \"" icons "\""; seen_icons=1; next }
-              { print }
-              END {
-                if (!seen_font) print "Gtk/FontName \"" font "\""
-                if (!seen_icons) print "Net/IconThemeName \"" icons "\""
-              }
-            ' "$xsconf" > "$tmp"
-            if ! cmp -s "$xsconf" "$tmp"; then
-              install -m 644 -o ${user} -g users "$tmp" "$xsconf"
-            fi
-            rm -f "$tmp"
+            content="$(< "$xsconf")"
+            {
+              seen_font=0
+              seen_icons=0
+              while IFS= read -r line || [ -n "$line" ]; do
+                case "$line" in
+                  "Gtk/FontName "*)
+                    printf 'Gtk/FontName "%s"\n' "${font}"
+                    seen_font=1
+                    ;;
+                  "Net/IconThemeName "*)
+                    printf 'Net/IconThemeName "%s"\n' "${icons}"
+                    seen_icons=1
+                    ;;
+                  *) printf '%s\n' "$line" ;;
+                esac
+              done <<< "$content"
+              [ "$seen_font" -eq 1 ] || printf 'Gtk/FontName "%s"\n' "${font}"
+              [ "$seen_icons" -eq 1 ] || printf 'Net/IconThemeName "%s"\n' "${icons}"
+            } > "$xsconf"
           fi
         '';
       };
