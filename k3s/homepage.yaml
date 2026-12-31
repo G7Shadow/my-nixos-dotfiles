@@ -44,6 +44,9 @@ spec:
               mountPath: /app/config
             - name: images
               mountPath: /app/public/images
+            # Optional: gives Homepage docker/podman widgets. readOnly mounts the
+            # socket path, but the Podman API is still writable over that socket
+            # (container control). Remove this mount to disable container widgets.
             - name: podman-socket
               mountPath: /run/user/1000/podman/podman.sock
               readOnly: true
@@ -56,6 +59,9 @@ spec:
           hostPath:
             path: /home/jeremyl/homepage/images
             type: Directory
+        # Rootless Podman socket for jeremyl (uid 1000). Requires the user
+        # podman socket to be active; remove together with the mount above if
+        # you do not want Homepage to have Podman API access.
         - name: podman-socket
           hostPath:
             path: /run/user/1000/podman/podman.sock

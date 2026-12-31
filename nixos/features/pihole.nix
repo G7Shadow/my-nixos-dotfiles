@@ -48,8 +48,9 @@
           FTLCONF_dns_upstreams = "1.1.1.1;1.0.0.1";
 
           # Local service names. Kept declarative so Pi-hole UI/manual edits
-          # aren't required after reinstall.
-          FTLCONF_dns_hosts = "192.168.100.193 dashboard.omega;192.168.100.193 pihole.omega;192.168.100.193 vaultwarden.omega;192.168.100.193 nextcloud.omega;192.168.100.193 syncthing.omega;192.168.100.193 homepage.omega";
+          # aren't required after reinstall. Point at Beta's NetBird IP so
+          # *.omega resolves on LAN and when clients are away over the tailnet.
+          FTLCONF_dns_hosts = "100.93.83.93 dashboard.omega;100.93.83.93 pihole.omega;100.93.83.93 vaultwarden.omega;100.93.83.93 nextcloud.omega;100.93.83.93 syncthing.omega;100.93.83.93 homepage.omega";
         };
 
         # Contains FTLCONF_webserver_api_password=..., decrypted by sops-nix

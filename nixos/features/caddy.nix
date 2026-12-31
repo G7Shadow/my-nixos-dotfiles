@@ -92,12 +92,14 @@
       config.persistance.directories = [ "/var/lib/caddy" ];
 
       # Plain-HTTP download of Beta's internal CA root so phones/browsers can
-      # install it before they trust any *.omega HTTPS site.
+      # install it before they trust any *.omega HTTPS site. Served on both
+      # the LAN IP and the NetBird IP so remote clients (e.g. a phone on
+      # cellular) can fetch it over the tailnet.
       config.environment.etc."caddy-ca/caddy-local-root.crt".source =
         ../../secrets/caddy-beta-root.crt;
 
       config.services.caddy.extraConfig = ''
-        http://192.168.100.193:80 {
+        http://192.168.100.193:80, http://100.93.83.93:80 {
           root * /etc/caddy-ca
           file_server
         }
